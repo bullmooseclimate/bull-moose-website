@@ -370,9 +370,13 @@
           >
         </a>
 
-        <p class="footer-tagline">
-          Residential heat-pump solutions in Maine.
-        </p>
+        <p style="font-size:20px;font-weight:600;color:#fff;margin:10px 0 4px;">
+  Bull Moose Climate Systems LLC
+</p>
+
+<p class="footer-tagline">
+  Residential heat-pump solutions in Maine.
+</p>
 
         <div class="footer-contact-icons">
           <a href="tel:${phoneNumber}">
