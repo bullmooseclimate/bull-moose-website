@@ -1,6 +1,6 @@
-
 (() => {
   const logoPath = "/assets/bmcs%20tran.png";
+  const footerLogoPath = "/assets/logo-white.png";
 
   const phoneNumber = "+12078978780";
   const phoneDisplay = "207-897-8780";
@@ -365,7 +365,7 @@
       footer.innerHTML = `
         <a href="/" class="footer-logo" aria-label="Bull Moose Climate Systems home">
           <img
-            src="${logoPath}"
+            src="${footerLogoPath}"
             alt="Bull Moose Climate Systems"
           >
         </a>
