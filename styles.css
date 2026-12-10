@@ -697,3 +697,72 @@ svg {
     border-bottom:0;
   }
        }
+
+/* RESTORE ORIGINAL HEADER AND BRANDING */
+.brand{
+  gap:12px;
+}
+
+.brand img{
+  content:normal;
+  width:215px;
+  height:140px;
+  object-fit:contain;
+  object-position:center;
+}
+
+.brand-name{
+  display:flex!important;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  white-space:nowrap;
+  color:#282925;
+  line-height:1.08;
+}
+
+.brand-name strong{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:43px;
+  font-weight:700;
+  letter-spacing:.045em;
+}
+
+.brand-name>span{
+  margin-top:7px;
+  font-family:"DM Sans",sans-serif;
+  font-size:17px;
+  font-weight:600;
+  letter-spacing:.18em;
+}
+
+/* MEDIUM SCREENS */
+@media(max-width:1100px){
+  .brand{gap:10px}
+  .brand img{width:175px;height:115px}
+  .brand-name strong{font-size:34px}
+  .brand-name>span{font-size:14px}
+}
+
+/* MOBILE PORTRAIT */
+@media(max-width:760px){
+  .brand{gap:8px}
+  .brand img{width:140px;height:92px}
+  .brand-name strong{font-size:25px}
+  .brand-name>span{
+    font-size:10px;
+    letter-spacing:.12em;
+  }
+}
+
+/* LANDSCAPE PHONES */
+@media(orientation:landscape) and (max-height:550px){
+  .brand{gap:8px}
+  .brand img{width:125px;height:80px}
+  .brand-name strong{font-size:24px}
+  .brand-name>span{
+    font-size:10px;
+    letter-spacing:.12em;
+  }
+}
+
