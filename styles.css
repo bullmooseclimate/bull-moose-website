@@ -765,4 +765,14 @@ svg {
     letter-spacing:.12em;
   }
 }
+/* RESTORE ORIGINAL HEADER LOGO AND COMPANY NAME */
+.header .brand img {
+  content: url("/assets/bmcs%20tran.png") !important;
+  object-position: center;
+}
 
+.header .brand-name {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
