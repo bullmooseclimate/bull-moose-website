@@ -925,7 +925,6 @@ footer small {
   }
 }
 
-/* 
 /* Balanced footer on all screen sizes */
 footer.footer {
   box-sizing: border-box;
@@ -1023,8 +1022,6 @@ footer.footer .footer-copyright {
   footer.footer .footer-copyright {
     font-size: 8px;
   }
-}
-
 }
 
 /* Larger footer logo */
