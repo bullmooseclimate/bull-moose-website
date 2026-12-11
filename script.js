@@ -93,7 +93,8 @@ function createTopicButtons() {
 
   nav.querySelectorAll('.topic-button').forEach(button => {
     button.addEventListener('click', () => {
-      showSlide(Number(button.dataset.slide));
+      showSlide(Number(button.dataset.slide), false);
+startSlideshow(10000);
     });
   });
 
@@ -239,7 +240,8 @@ function stopSlideshow() {
   }
 }
 
-function startSlideshow() {
+
+function startSlideshow(initialDelay = null) {
   stopSlideshow();
 
   const list = getSlides();
@@ -248,10 +250,16 @@ function startSlideshow() {
     list.length > 1 &&
     data.settings?.autoRotate !== false
   ) {
-    timer = setInterval(() => {
+    const normalDelay =
+      Number(data.settings?.slideInterval) || 5000;
+
+    timer = setTimeout(() => {
       showSlide(current + 1, false);
-    }, Number(data.settings?.slideInterval) || 5000);
+      startSlideshow();
+    }, initialDelay ?? normalDelay);
   }
+}
+
 }
 
 /* Slideshow navigation without press-to-pause behavior */
