@@ -1240,3 +1240,49 @@ footer.footer .footer-copyright {
   }
 }
 
+
+/* TWO-LEVEL DESKTOP HEADER */
+
+@media (min-width: 1101px) and (min-height: 551px) and (hover: hover) and (pointer: fine) {
+
+  .header nav.bm-main-nav {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 1vw, 20px);
+    padding-top: 52px;
+    margin-left: 0;
+    min-width: 0;
+  }
+
+  /* Keep every navigation link on one line */
+  .header nav.bm-main-nav > a,
+  .header .bm-nav-line > a {
+    font-size: clamp(12px, 1.08vw, 16px);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .header .bm-nav-group {
+    flex-shrink: 0;
+  }
+
+  .header .bm-submenu-toggle {
+    padding: 5px;
+  }
+
+  /* Move estimate button to upper right */
+  .header nav.bm-main-nav > a.cta {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    font-size: 16px;
+    padding: 10px 18px;
+    white-space: nowrap;
+  }
+}
+
