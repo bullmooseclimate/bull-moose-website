@@ -1157,3 +1157,86 @@ footer.footer .footer-copyright {
     font-size: 13px;
   }
 }
+
+
+/* DESKTOP LAYOUT AND READABILITY REFINEMENTS */
+
+@media (min-width: 1101px) and (min-height: 551px) and (hover: hover) and (pointer: fine) {
+
+  /* Restore comfortable header navigation */
+  .header nav.bm-main-nav {
+    gap: clamp(6px, 0.65vw, 12px);
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .header nav.bm-main-nav > a,
+  .header .bm-nav-line > a {
+    font-size: 14px;
+  }
+
+  .header nav.bm-main-nav .cta {
+    font-size: 15px;
+    padding: 10px 13px;
+  }
+
+  /* More compact slideshow estimate button */
+  .hero .hero-estimate-button {
+    font-size: 15px;
+    padding: 8px 13px;
+    min-height: 38px;
+  }
+
+  /* Slideshow category navigation */
+  .topic-nav {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .topic-nav .topic-button {
+    font-size: 15px;
+    padding: 9px 10px;
+  }
+
+  /* Wider Comfort Solutions service grid */
+  #home-services.home-services {
+    padding-left: clamp(24px, 4vw, 60px);
+    padding-right: clamp(24px, 4vw, 60px);
+  }
+
+  #home-services .home-service-grid {
+    max-width: 1440px;
+    gap: 20px;
+  }
+
+  /* Larger service card images */
+  #home-services .home-service-card img {
+    height: 220px;
+  }
+
+  /* Service card titles */
+  #home-services .home-service-copy h3 {
+    font-size: 29px;
+    line-height: 1.15;
+  }
+
+  /* Service card descriptions */
+  #home-services .home-service-copy p {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* Learn More buttons */
+  #home-services .home-service-actions a {
+    font-size: 15px;
+    padding: 9px 15px;
+  }
+
+  /* Comfortable service-area paragraph width */
+  #service-area > p:not(.eyebrow) {
+    max-width: 880px;
+    margin: 0 auto 22px;
+    line-height: 1.7;
+  }
+}
+
