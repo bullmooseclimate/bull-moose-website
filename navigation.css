@@ -1286,3 +1286,20 @@ footer.footer .footer-copyright {
   }
 }
 
+
+/* DESKTOP HEADER SPACING REFINEMENT */
+
+@media (min-width: 1101px) and (min-height: 551px) and (hover: hover) and (pointer: fine) {
+
+  .header nav.bm-main-nav {
+    margin-left: -25px;
+    margin-right: 25px;
+    transform: translateY(20px);
+  }
+
+  .header nav.bm-main-nav > a.cta {
+    top: -20px;
+  }
+}
+
+
