@@ -235,7 +235,7 @@ async function showSlide(index, resetTimer = true) {
 
 function stopSlideshow() {
   if (timer) {
-    clearInterval(timer);
+    clearTimeout(timer);.
     timer = null;
   }
 }
