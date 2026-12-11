@@ -1023,3 +1023,129 @@ footer.footer .footer-copyright {
     font-size: 8px;
   }
 }
+
+
+/* DESKTOP TYPOGRAPHY AND BUTTON IMPROVEMENTS */
+
+@media (min-width: 1101px) and (min-height: 551px) and (hover: hover) and (pointer: fine) {
+
+  /* General reading text */
+  body {
+    font-size: 19px;
+    line-height: 1.65;
+  }
+
+  /* Header navigation */
+  .header nav.bm-main-nav {
+    gap: clamp(8px, 0.9vw, 16px);
+  }
+
+  .header nav.bm-main-nav > a,
+  .header .bm-nav-line > a {
+    font-size: 14px;
+  }
+
+  .bm-dropdown a {
+    font-size: 14px;
+  }
+
+  .header nav.bm-main-nav .cta {
+    font-size: 14px;
+    padding: 12px 15px;
+  }
+
+  /* Small uppercase section labels */
+  .eyebrow,
+  .bm-page-hero .eyebrow {
+    font-size: 12px;
+  }
+
+  /* Slideshow descriptions */
+  .hero .hero-copy > p:not(.eyebrow) {
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 580px;
+  }
+
+  /* Slideshow main button */
+  #slideLink {
+    font-size: 17px;
+    padding: 12px 20px;
+  }
+
+  /* Floating estimate button */
+  .hero-estimate-button {
+    font-size: 15px;
+    padding: 10px 16px;
+  }
+
+  /* Slideshow category buttons */
+  .topic-button {
+    font-size: 15px;
+    padding: 12px 10px;
+  }
+
+  /* Service and information card descriptions */
+  .category-item p,
+  .card p,
+  .bm-content-card p,
+  .bm-page-card p,
+  .category-empty {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* Learn More and informational links */
+  .category-item a,
+  .textlink,
+  .bm-page-link,
+  .bm-page-links a {
+    font-size: 15px;
+  }
+
+  /* Interior page descriptions */
+  .bm-page-hero p:not(.eyebrow),
+  .bm-page-intro p,
+  .bm-page-cta p {
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  /* General buttons */
+  .button,
+  .cta,
+  .bm-action,
+  .bm-page-links a.bm-action {
+    font-size: 16px;
+    padding: 12px 18px;
+  }
+
+  /* Contact links */
+  .bm-contact-link,
+  .bm-contact-inline a {
+    font-size: 15px;
+  }
+
+  /* Forms and input fields */
+  .panel label,
+  .contact-form label,
+  .bm-estimate-form label {
+    font-size: 15px;
+  }
+
+  .panel input,
+  .panel select,
+  .contact-form input,
+  .contact-form textarea,
+  .bm-estimate-form input,
+  .bm-estimate-form select,
+  .bm-estimate-form textarea {
+    font-size: 16px;
+  }
+
+  .fine,
+  .bm-estimate-form #formMessage {
+    font-size: 13px;
+  }
+}
+
