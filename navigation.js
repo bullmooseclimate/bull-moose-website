@@ -370,7 +370,7 @@
           >
         </a>
 
-        <p style="font-size:20px;font-weight:600;color:#fff;margin:10px 0 4px;">
+<p class="footer-company-name">
   Bull Moose Climate Systems LLC
 </p>
 
