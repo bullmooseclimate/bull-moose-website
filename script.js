@@ -260,8 +260,6 @@ function startSlideshow(initialDelay = null) {
   }
 }
 
-}
-
 /* Slideshow navigation without press-to-pause behavior */
 function bindSlideshowGestures() {
   const hero = $('hero');
