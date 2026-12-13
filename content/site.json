@@ -6,7 +6,7 @@
     "serviceArea": "Turner, Auburn, Lewiston, and surrounding communities in Maine"
   },
   "settings": {
-    "slideInterval": 5000,
+    "slideInterval": 6000,
     "autoRotate": true,
     "formspreeEndpoint": ""
   },
@@ -52,7 +52,7 @@
       "eyebrow": "Efficient home comfort",
       "title": "Comfort for every season.",
       "description": "Learn how modern heat pumps can provide efficient heating and cooling for Maine homes.",
-         "image": "/assets/Cozy%20Living%20Room%20with%20Samsung%20Air%20Conditioner(1).png",
+      "image": "/assets/Cozy%20Living%20Room%20with%20Samsung%20Air%20Conditioner(1).png",
       "buttonText": "Explore heat pumps",
       "link": "/heat-pumps.html",
       "visible": true,
@@ -180,7 +180,7 @@
       "eyebrow": "Protect your comfort",
       "title": "Keep your system performing.",
       "description": "Learn about heat-pump care, cleaning, and maintenance considerations for dependable operation.",
-         "image": "/assets/20260718_092057.jpg",
+      "image": "/assets/20260718_092057.jpg",
       "buttonText": "Maintenance information",
       "link": "/cleaning-maintenance.html",
       "visible": true,
