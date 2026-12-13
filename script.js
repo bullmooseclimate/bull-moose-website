@@ -6,9 +6,6 @@ let pointerStart = null;
 
 const $ = id => document.getElementById(id);
 
-const SAMSUNG_LIVING_ROOM_IMAGE =
-  "/assets/Cozy%20Living%20Room%20with%20Samsung%20Air%20Conditioner(1).png";
-
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, character => ({
     '&': '&amp;',
@@ -26,22 +23,10 @@ function getCategories() {
 }
 
 function getSlides() {
-  return getCategories().map(category => {
-    const slide = {
-      ...category,
-      _category: category
-    };
-
-    if (category.id === 'heat-pumps') {
-      slide.image = SAMSUNG_LIVING_ROOM_IMAGE;
-    }
-
-    if (category.id === 'maintenance') {
-      slide.image = '/assets/20260718_092057.jpg';
-    }
-
-    return slide;
-  });
+  return getCategories().map(category => ({
+    ...category,
+    _category: category
+  }));
 }
 
 function fixAboutLogo() {
