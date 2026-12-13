@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,10 +85,27 @@
       margin-top: 18px;
     }
 
+    .estimate-form button:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
     .estimate-form .form-note {
       color: #69665f;
       font-size: 12px;
       text-align: center;
+    }
+
+    .estimate-form .form-note.success {
+      color: #246b3b;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .estimate-form .form-note.error {
+      color: #a52b25;
+      font-size: 14px;
+      font-weight: 600;
     }
 
     .estimate-contact-links {
@@ -221,7 +239,28 @@
       <a href="mailto:bullmooseclimate@gmail.com">Email Us</a>
     </div>
 
-    <form id="estimateForm" class="estimate-form">
+    <form
+      id="estimateForm"
+      class="estimate-form"
+      action="https://formspree.io/f/xbgyoork"
+      method="POST">
+
+      <input
+        type="hidden"
+        name="_subject"
+        value="New Website Estimate Request">
+
+      <input
+        type="hidden"
+        name="Language"
+        value="English">
+
+      <input
+        type="text"
+        name="_gotcha"
+        style="display:none"
+        tabindex="-1"
+        autocomplete="off">
 
       <h3>Estimate Request</h3>
 
@@ -241,7 +280,7 @@
       <input
         type="email"
         id="customerEmail"
-        name="Email"
+        name="email"
         autocomplete="email"
         required>
 
@@ -339,13 +378,13 @@
         rows="6"
         placeholder="For example: which rooms you want to heat or cool, your current system, any comfort problems, or questions you have."></textarea>
 
-      <button type="submit" class="cta">
-        Prepare Email Request
+      <button type="submit" class="cta" id="submitEstimate">
+        Submit Estimate Request
       </button>
 
       <p class="form-note" id="formMessage" role="status" aria-live="polite">
-        Your email app will open with your project information.
-        Review the message and press Send.
+        Your request will be sent directly to Bull Moose Climate Systems.
+        We'll be in touch to discuss your project.
       </p>
 
     </form>
@@ -383,35 +422,73 @@
 
   if (menuButton && nav) {
     menuButton.addEventListener("click", () => {
-      nav.classList.toggle("open");
+      const isOpen = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
     });
   }
 
   const estimateForm = document.getElementById("estimateForm");
+  const submitButton = document.getElementById("submitEstimate");
+  const formMessage = document.getElementById("formMessage");
 
-  estimateForm.addEventListener("submit", function(event) {
+  let submitting = false;
+
+  estimateForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const formData = new FormData(estimateForm);
+    if (submitting) return;
 
-    const subject = encodeURIComponent(
-      "Website Estimate Request - " + formData.get("Name")
-    );
+    submitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending Request...";
 
-    const body = encodeURIComponent(
-      [...formData.entries()]
-        .map(([key, value]) => key + ": " + value)
-        .join("\n")
-    );
+    formMessage.className = "form-note";
+    formMessage.textContent = "Submitting your estimate request...";
 
-    document.getElementById("formMessage").textContent =
-      "Your email app will open with your project information. Review it and press Send.";
+    const controller = new AbortController();
 
-    window.location.href =
-      "mailto:bullmooseclimate@gmail.com?subject=" +
-      subject +
-      "&body=" +
-      body;
+    const timeout = setTimeout(() => {
+      controller.abort();
+    }, 30000);
+
+    try {
+      const response = await fetch(estimateForm.action, {
+        method: "POST",
+        body: new FormData(estimateForm),
+        headers: {
+          "Accept": "application/json"
+        },
+        signal: controller.signal
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      estimateForm.reset();
+
+      formMessage.className = "form-note success";
+      formMessage.textContent =
+        "Thank you! Your estimate request has been submitted successfully. We'll be in touch to discuss your project.";
+
+    } catch (error) {
+
+      formMessage.className = "form-note error";
+
+      if (error.name === "AbortError") {
+        formMessage.textContent =
+          "We couldn't confirm your submission. Please contact us at 207-897-8780 to confirm your request.";
+      } else {
+        formMessage.textContent =
+          "We couldn't confirm that your request was received. Your information has been preserved. Please try again or contact us at 207-897-8780.";
+      }
+
+    } finally {
+      clearTimeout(timeout);
+      submitting = false;
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit Estimate Request";
+    }
   });
 </script>
 
