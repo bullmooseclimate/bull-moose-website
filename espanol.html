@@ -56,10 +56,27 @@
       margin-top:18px;
     }
 
+    .bm-estimate-form button:disabled {
+      opacity:.65;
+      cursor:wait;
+    }
+
     .bm-estimate-form .form-note {
       color:#69665f;
       font-size:12px;
       text-align:center;
+    }
+
+    .bm-estimate-form .form-note.success {
+      color:#246b3b;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .bm-estimate-form .form-note.error {
+      color:#a52b25;
+      font-size:14px;
+      font-weight:600;
     }
 
     .bm-contact-options {
@@ -307,7 +324,7 @@
       <a href="https://wa.me/12078978780" aria-label="Contactar por WhatsApp">
         <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4z" fill="none" stroke-width="1.8"/>
-          <path d="M8.5 7.5c-.3-.7-.6-.7-.9-.7h-.7c-.3 0-.7.2-.9.6-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.1 3.4 5.2 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.5l-2.2-1.1c-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6z" fill="currentColor" stroke="none"/>
+          <path d="M8.5 7.5c-.3-.7-.6-.7-.9-.7h-.7c-.3 0-.7.2-.9.6-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.1 3.4 5.2 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.5l-2.2-1.1c-.3-.1-.5-.2-.7.2-.2.3-1 1.3-1.2 1.5-.2.2-.4.3-.6.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.5 0-.6z" fill="currentColor" stroke="none"/>
         </svg>
         <span>WhatsApp</span>
       </a>
@@ -322,8 +339,31 @@
 
     </div>
 
-    <form id="formularioPresupuesto" class="bm-estimate-form">
+    <form
+      id="formularioPresupuesto"
+      class="bm-estimate-form"
+      action="https://formspree.io/f/xbgyoork"
+      method="POST">
+
+      <input
+        type="hidden"
+        name="_subject"
+        value="Nueva solicitud de presupuesto">
+
+      <input
+        type="hidden"
+        name="Language"
+        value="Spanish">
+
+      <input
+        type="text"
+        name="_gotcha"
+        style="display:none"
+        tabindex="-1"
+        autocomplete="off">
+
       <h3>Solicitar un presupuesto</h3>
+
       <p class="form-intro">
         Complete lo que sepa. Si todavía no está seguro de qué sistema
         necesita, podemos ayudarle.
@@ -336,7 +376,7 @@
       <input id="telefono" name="Teléfono" type="tel" autocomplete="tel">
 
       <label for="correo">Correo electrónico</label>
-      <input id="correo" name="Correo electrónico" type="email" autocomplete="email">
+      <input id="correo" name="email" type="email" autocomplete="email" required>
 
       <label for="ubicacion">Ciudad o dirección del proyecto</label>
       <input id="ubicacion" name="Ubicación del proyecto" type="text" autocomplete="street-address" required>
@@ -411,12 +451,15 @@
       <label for="mensaje">Cuéntenos más sobre su hogar o proyecto</label>
       <textarea id="mensaje" name="Detalles del proyecto" rows="5" placeholder="Por ejemplo: qué habitaciones desea climatizar, qué problemas tiene o qué preguntas tiene."></textarea>
 
-      <button class="bm-action" type="submit">Enviar solicitud</button>
+      <button class="bm-action" type="submit" id="enviarPresupuesto">
+        Enviar solicitud
+      </button>
 
-      <p class="form-note" id="mensajeFormulario">
-        Al enviar, se abrirá su aplicación de correo electrónico
-        con la información de su solicitud.
+      <p class="form-note" id="mensajeFormulario" role="status" aria-live="polite">
+        Su solicitud se enviará directamente a Bull Moose Climate Systems.
+        Nos comunicaremos con usted para conversar sobre su proyecto.
       </p>
+
     </form>
   </section>
 
@@ -432,33 +475,73 @@
 
   if (menuButton && nav) {
     menuButton.addEventListener("click", () => {
-      nav.classList.toggle("open");
+      const isOpen = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
     });
   }
 
   const spanishForm = document.getElementById("formularioPresupuesto");
+  const submitButton = document.getElementById("enviarPresupuesto");
+  const formMessage = document.getElementById("mensajeFormulario");
 
-  spanishForm.addEventListener("submit", function(event) {
+  let submitting = false;
+
+  spanishForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const formData = new FormData(spanishForm);
+    if (submitting) return;
 
-    const subject = encodeURIComponent(
-      "Solicitud de presupuesto - " + formData.get("Nombre")
-    );
+    submitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Enviando solicitud...";
 
-    const body = encodeURIComponent(
-      [...formData.entries()]
-        .map(([key, value]) => key + ": " + value)
-        .join("\n")
-    );
+    formMessage.className = "form-note";
+    formMessage.textContent = "Estamos enviando su solicitud de presupuesto...";
 
-    document.getElementById("mensajeFormulario").textContent =
-      "Se abrirá su aplicación de correo. Revise la solicitud y presione Enviar.";
+    const controller = new AbortController();
 
-    window.location.href =
-      "mailto:bullmooseclimate@gmail.com?subject=" +
-      subject + "&body=" + body;
+    const timeout = setTimeout(() => {
+      controller.abort();
+    }, 30000);
+
+    try {
+      const response = await fetch(spanishForm.action, {
+        method: "POST",
+        body: new FormData(spanishForm),
+        headers: {
+          "Accept": "application/json"
+        },
+        signal: controller.signal
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      spanishForm.reset();
+
+      formMessage.className = "form-note success";
+      formMessage.textContent =
+        "¡Gracias! Su solicitud de presupuesto se ha enviado correctamente. Nos comunicaremos con usted para conversar sobre su proyecto.";
+
+    } catch (error) {
+
+      formMessage.className = "form-note error";
+
+      if (error.name === "AbortError") {
+        formMessage.textContent =
+          "No pudimos confirmar el envío de su solicitud. Por favor, comuníquese con nosotros al 207-897-8780 para confirmar que la hemos recibido.";
+      } else {
+        formMessage.textContent =
+          "No pudimos confirmar que su solicitud fue recibida. Su información no se ha borrado. Por favor, inténtelo de nuevo o comuníquese con nosotros al 207-897-8780.";
+      }
+
+    } finally {
+      clearTimeout(timeout);
+      submitting = false;
+      submitButton.disabled = false;
+      submitButton.textContent = "Enviar solicitud";
+    }
   });
 </script>
 
