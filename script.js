@@ -142,7 +142,6 @@ async function init() {
   bindSlideshowGestures();
   bindContactForm();
   bindBtuForm();
-  bindMenu();
 }
 
 async function showSlide(index, resetTimer = true) {
@@ -383,36 +382,4 @@ function bindBtuForm() {
   });
 }
 
-function bindMenu() {
-  const button = document.querySelector('.menu');
-  const nav = document.querySelector('.header nav');
-
-  if (!button || !nav) return;
-
-  function closeMenu() {
-    nav.classList.remove('open');
-    button.setAttribute('aria-expanded', 'false');
-  }
-
-  button.addEventListener('click', (event) => {
-    event.stopPropagation();
-
-    const isOpen = nav.classList.toggle('open');
-    button.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  document.addEventListener('pointerdown', (event) => {
-    if (
-      nav.classList.contains('open') &&
-      !nav.contains(event.target) &&
-      !button.contains(event.target)
-    ) {
-      closeMenu();
-    }
-  }, true);
-
-  nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
-}
 init();
