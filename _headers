@@ -1,0 +1,15 @@
+
+/*
+  Cache-Control: no-cache, must-revalidate
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/admin/*
+  ! Cache-Control
+  Cache-Control: no-store
+
+/content/*
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
