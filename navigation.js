@@ -264,7 +264,7 @@
         imageLink.appendChild(image);
       }
 
-      if (heading && !heading.querySelector(".bm-card-title-link")) {
+      if (heading && !heading.querySelector("a")) {
         const titleLink = document.createElement("a");
 
         titleLink.href = destination;
@@ -370,13 +370,13 @@
           >
         </a>
 
-<p class="footer-company-name">
-  Bull Moose Climate Systems LLC
-</p>
+        <p class="footer-company-name">
+          Bull Moose Climate Systems LLC
+        </p>
 
-<p class="footer-tagline">
-  Residential heat-pump solutions in Maine.
-</p>
+        <p class="footer-tagline">
+          Residential heat-pump solutions in Maine.
+        </p>
 
         <div class="footer-contact-icons">
           <a href="tel:${phoneNumber}">
@@ -411,58 +411,119 @@
   function installNavigation() {
     const header = document.querySelector(".header");
     const nav = header?.querySelector("nav");
+    const menuButton = header?.querySelector(".menu");
 
     if (!header || !nav) return;
+    if (nav.dataset.navigationReady) return;
 
     nav.innerHTML = menu;
     nav.classList.add("bm-main-nav");
+    nav.dataset.navigationReady = "true";
 
-    nav.querySelectorAll(".bm-submenu-toggle").forEach(button => {
+    if (!nav.id) nav.id = "bm-main-navigation";
+
+    function closeDropdowns() {
+      nav.querySelectorAll(".bm-dropdown").forEach(item => {
+        item.hidden = true;
+      });
+
+      nav.querySelectorAll(".bm-submenu-toggle").forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-label", "Open Heat Pumps submenu");
+      });
+    }
+
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
+
+      if (menuButton) {
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute(
+          "aria-label",
+          open ? "Close navigation menu" : "Open navigation menu"
+        );
+      }
+
+      if (!open) closeDropdowns();
+    }
+
+    if (menuButton) {
+      menuButton.setAttribute("aria-controls", nav.id);
+      setMenu(false);
+
+      menuButton.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setMenu(!nav.classList.contains("open"));
+      }, true);
+    }
+
+    nav.querySelectorAll(".bm-submenu-toggle").forEach((button, index) => {
+      const dropdown = button.closest(".bm-nav-group")
+        ?.querySelector(".bm-dropdown");
+
+      if (!dropdown) return;
+
+      dropdown.id = `bm-submenu-${index}`;
+      button.setAttribute("aria-controls", dropdown.id);
+
       button.addEventListener("click", event => {
         event.preventDefault();
         event.stopPropagation();
 
-        const dropdown = button.closest(".bm-nav-group")
-          .querySelector(".bm-dropdown");
-
         const opening = dropdown.hidden;
 
-        nav.querySelectorAll(".bm-dropdown").forEach(item => {
-          item.hidden = true;
-        });
-
-        nav.querySelectorAll(".bm-submenu-toggle").forEach(item => {
-          item.setAttribute("aria-expanded", "false");
-        });
+        closeDropdowns();
 
         dropdown.hidden = !opening;
 
+        button.setAttribute("aria-expanded", String(opening));
         button.setAttribute(
-          "aria-expanded",
-          String(opening)
+          "aria-label",
+          opening ? "Close Heat Pumps submenu" : "Open Heat Pumps submenu"
         );
       });
     });
 
-    const menuButton = header.querySelector(".menu");
+    nav.addEventListener("click", event => {
+      if (event.target.closest("a[href]")) {
+        setMenu(false);
+      }
+    });
 
     document.addEventListener("pointerdown", event => {
       if (
         !nav.contains(event.target) &&
         !menuButton?.contains(event.target)
       ) {
-        nav.classList.remove("open");
-        menuButton?.setAttribute("aria-expanded", "false");
-
-        nav.querySelectorAll(".bm-dropdown").forEach(item => {
-          item.hidden = true;
-        });
-
-        nav.querySelectorAll(".bm-submenu-toggle").forEach(button => {
-          button.setAttribute("aria-expanded", "false");
-        });
+        setMenu(false);
       }
     }, true);
+
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+
+      const expanded = nav.querySelector(
+        '.bm-submenu-toggle[aria-expanded="true"]'
+      );
+
+      if (expanded) {
+        closeDropdowns();
+        expanded.focus();
+      } else if (nav.classList.contains("open")) {
+        setMenu(false);
+        menuButton?.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (
+        menuButton &&
+        getComputedStyle(menuButton).display === "none"
+      ) {
+        setMenu(false);
+      }
+    });
   }
 
   function initialize() {
