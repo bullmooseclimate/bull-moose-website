@@ -470,15 +470,6 @@
 <script src="/navigation.js"></script>
 
 <script>
-  const menuButton = document.querySelector(".menu");
-  const nav = document.querySelector(".header nav");
-
-  if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-    });
-  }
 
   const spanishForm = document.getElementById("formularioPresupuesto");
   const submitButton = document.getElementById("enviarPresupuesto");
