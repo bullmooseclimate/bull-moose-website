@@ -1,13 +1,176 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Website Editor | Bull Moose Climate Systems</title><link rel="stylesheet" href="/admin/admin.css"></head>
-<body><header><img src="/assets/logo.jpg" alt="Bull Moose Climate Systems"><div><h1>Website editor</h1><p>Manage the content shown on your website.</p></div></header>
-<main><div class="notice">Protect this editor with Cloudflare Access for both <code>/admin/*</code> and <code>/api/admin/*</code> before using it publicly.</div>
-<section><h2>Homepage slideshow categories</h2><p>Each category is one button in the homepage row. Add, remove, reorder, publish, and edit categories. The buttons automatically share the row's width.</p><div id="slides"></div><button id="addSlide">＋ Add category</button><label>Slide interval in seconds<input id="interval" type="number" min="3" max="60"></label><label class="check"><input id="autoRotate" type="checkbox"> Automatically rotate slideshow</label></section>
-<section><h2>Images for your website</h2><p>Upload an image, then copy its generated path into the matching image field below.</p><input type="file" id="imageFile" accept="image/*"><button id="uploadImage">Upload selected image</button><p id="uploadResult" role="status"></p></section>
-<section><h2>Business information</h2><label>Email<input id="email"></label><label>Phone<input id="phone"></label><label>Service area<input id="area"></label><label>Online quote form endpoint (optional)<input id="formEndpoint" placeholder="Formspree endpoint URL"></label></section>
-<section><h2>Services</h2><div id="services"></div><button id="addService">＋ Add service</button></section>
-<section><h2>Heat-pump products</h2><div id="products"></div><button id="addProduct">＋ Add product</button></section>
-<section><h2>Project gallery</h2><div id="projects"></div><button id="addProject">＋ Add project</button></section>
-<section><h2>Customer testimonials</h2><div id="testimonials"></div><button id="addTestimonial">＋ Add testimonial</button><p class="hint">Only publish genuine customer feedback with permission.</p></section>
-<section><h2>About and maintenance</h2><label>About heading<input id="aboutTitle"></label><label>About text<textarea id="aboutText"></textarea></label><label>Maintenance heading<input id="maintenanceTitle"></label><label>Maintenance text<textarea id="maintenanceText"></textarea></label></section>
-<button class="save" id="save">Save website changes</button><p id="status" role="status"></p></main><script src="/admin/admin.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Website Editor | Bull Moose Climate Systems</title>
+
+  <link rel="stylesheet" href="/admin/admin.css">
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    #slides .subitems,
+    #slides label:has([data-k="contentTitle"]),
+    #slides label:has([data-k="contentEyebrow"]),
+    #slides label:has([data-k="contentDescription"]) {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <img src="/assets/logo.jpg" alt="Bull Moose Climate Systems">
+  <div>
+    <h1>Website editor</h1>
+    <p>Manage your homepage slideshow and images.</p>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2>Homepage slideshow categories</h2>
+
+    <p>
+      Each category represents one button in the homepage slideshow.
+      Add, remove, reorder, publish, and edit categories.
+    </p>
+
+    <div id="slides"></div>
+
+    <button id="addSlide" type="button">
+      ＋ Add category
+    </button>
+
+    <label>
+      Slide interval in seconds
+      <input id="interval" type="number" min="3" max="60">
+    </label>
+
+    <label class="check">
+      <input id="autoRotate" type="checkbox">
+      Automatically rotate slideshow
+    </label>
+  </section>
+
+  <section>
+    <h2>Images for your website</h2>
+
+    <p>
+      Upload an image, then copy its generated path into
+      the appropriate slideshow image field.
+    </p>
+
+    <input
+      type="file"
+      id="imageFile"
+      accept=".jpg,.jpeg,.png,.webp,.gif">
+
+    <button id="uploadImage" type="button">
+      Upload selected image
+    </button>
+
+    <p id="uploadResult" role="status"></p>
+  </section>
+
+  <!-- Reserved controls for future website integration. -->
+
+  <section hidden>
+    <h2>Business information</h2>
+
+    <label>
+      Email
+      <input id="email">
+    </label>
+
+    <label>
+      Phone
+      <input id="phone">
+    </label>
+
+    <label>
+      Service area
+      <input id="area">
+    </label>
+
+    <label>
+      Online quote form endpoint
+      <input id="formEndpoint">
+    </label>
+  </section>
+
+  <section hidden>
+    <h2>Services</h2>
+    <div id="services"></div>
+    <button id="addService" type="button">
+      ＋ Add service
+    </button>
+  </section>
+
+  <section hidden>
+    <h2>Heat-pump products</h2>
+    <div id="products"></div>
+    <button id="addProduct" type="button">
+      ＋ Add product
+    </button>
+  </section>
+
+  <section hidden>
+    <h2>Project gallery</h2>
+    <div id="projects"></div>
+    <button id="addProject" type="button">
+      ＋ Add project
+    </button>
+  </section>
+
+  <section hidden>
+    <h2>Customer testimonials</h2>
+    <div id="testimonials"></div>
+    <button id="addTestimonial" type="button">
+      ＋ Add testimonial
+    </button>
+  </section>
+
+  <section hidden>
+    <h2>About and maintenance</h2>
+
+    <label>
+      About heading
+      <input id="aboutTitle">
+    </label>
+
+    <label>
+      About text
+      <textarea id="aboutText"></textarea>
+    </label>
+
+    <label>
+      Maintenance heading
+      <input id="maintenanceTitle">
+    </label>
+
+    <label>
+      Maintenance text
+      <textarea id="maintenanceText"></textarea>
+    </label>
+  </section>
+
+  <button class="save" id="save" type="button" disabled>
+    Save website changes
+  </button>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+</main>
+
+<script src="/admin/admin.js"></script>
+
+</body>
+</html>
