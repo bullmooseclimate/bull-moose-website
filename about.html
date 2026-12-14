@@ -5,24 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Meet Bull Moose Climate Systems, a Maine heat pump installation company based in Turner. Residential ductless mini-split, ducted, multi-zone installation, cleaning, and maintenance throughout Maine.">
   <title>About Bull Moose Climate Systems | Maine Heat Pump Installer</title>
-<link rel="canonical" href="https://bullmooseclimate.com/about">
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Bull Moose Climate Systems">
-<meta property="og:locale" content="en_US">
-<meta property="og:title" content="About Bull Moose Climate Systems | Maine Heat Pump Installer">
-<meta property="og:description" content="Meet Bull Moose Climate Systems, a residential heat pump installation and cleaning company based in Turner, Maine.">
-<meta property="og:url" content="https://bullmooseclimate.com/about">
-<meta property="og:image" content="https://bullmooseclimate.com/assets/logo.jpg">
-<meta property="og:image:alt" content="Bull Moose Climate Systems logo">
+  <link rel="canonical" href="https://bullmooseclimate.com/about">
 
-<meta name="twitter:card" content="summary">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bull Moose Climate Systems">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="About Bull Moose Climate Systems | Maine Heat Pump Installer">
+  <meta property="og:description" content="Meet Bull Moose Climate Systems, a residential heat pump installation and cleaning company based in Turner, Maine.">
+  <meta property="og:url" content="https://bullmooseclimate.com/about">
+  <meta property="og:image" content="https://bullmooseclimate.com/assets/logo.jpg">
+  <meta property="og:image:alt" content="Bull Moose Climate Systems logo">
+  <meta name="twitter:card" content="summary">
+
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/navigation.css">
   <link rel="stylesheet" href="/page-heroes.css">
 
   <style>
-    .bm-page-links a[href="/espanol.html"] {
+    .bm-page-links .bm-spanish-link {
       background: #fff !important;
       color: #245b80 !important;
       border: 1px solid #d8d1c5;
@@ -34,27 +35,29 @@
       box-shadow: none;
     }
 
-    .bm-page-links a[href="/espanol.html"]:hover {
+    .bm-page-links .bm-spanish-link:hover {
       background: #f6f2e9 !important;
-      color: #245b80 !important;
       border-color: #bdb3a3;
     }
 
-    .bm-about-contact p {
+    .bm-about-contact p,
+    .bm-about-contact strong,
+    .bm-about-contact a:not(.bm-action) {
       font-size: 16px !important;
+    }
+
+    .bm-about-contact p {
       line-height: 1.8;
       color: #69665f;
       margin: 12px 0;
     }
 
     .bm-about-contact strong {
-      font-size: 16px !important;
       font-weight: 700;
       color: #282925;
     }
 
     .bm-about-contact a:not(.bm-action) {
-      font-size: 16px !important;
       font-weight: 600;
       color: #245b80;
       text-decoration: none;
@@ -74,7 +77,7 @@
     <img src="/assets/logo.jpg" alt="Bull Moose Climate Systems">
   </a>
 
-  <button class="menu" type="button" aria-label="Open navigation menu">
+  <button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false">
     <span></span>
     <span></span>
     <span></span>
@@ -94,7 +97,7 @@
         with careful planning, straightforward communication,
         and a focus on making your home more comfortable.
       </p>
-      <a class="cta" href="/contact.html">Get an Estimate</a>
+      <a class="cta" href="/contact">Get an Estimate</a>
     </div>
   </section>
 
@@ -185,7 +188,7 @@
     </div>
   </section>
 
-  <section class="bm-page-content">
+  <section class="bm-page-content" lang="es">
     <div class="bm-page-intro bm-spanish-note">
       <h2>¿Habla español?</h2>
 
@@ -194,7 +197,7 @@
         Será un placer ayudarle con sus preguntas y su proyecto.
       </p>
 
-      <a class="bm-action" href="/espanol.html">
+      <a class="bm-action" href="/espanol" hreflang="es">
         Servicios en español
       </a>
     </div>
@@ -233,11 +236,11 @@
       </p>
 
       <div class="bm-page-links">
-        <a class="bm-action" href="/contact.html">
+        <a class="bm-action" href="/contact">
           Request an Estimate
         </a>
 
-        <a class="bm-action" href="/espanol.html">
+        <a class="bm-action bm-spanish-link" href="/espanol" lang="es" hreflang="es">
           Servicios en español
         </a>
       </div>
@@ -249,8 +252,6 @@
 <footer class="footer"></footer>
 
 <script src="/navigation.js"></script>
-
-
 
 </body>
 </html>
