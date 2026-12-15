@@ -1,4 +1,8 @@
 
+"use strict";
+
+/* HOMEPAGE SLIDESHOW STATE */
+
 let data = {};
 let current = 0;
 let timer = null;
@@ -7,151 +11,107 @@ let pointerStart = null;
 
 const $ = id => document.getElementById(id);
 
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, character => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[character]));
-}
+/* PUBLISHED SLIDESHOW CATEGORIES */
 
-function getCategories() {
+function getSlides() {
   return Array.isArray(data.categories)
-    ? data.categories.filter(category => category.visible !== false)
+    ? data.categories.filter(category =>
+        category && category.visible !== false
+      )
     : [];
 }
 
-function getSlides() {
-  return getCategories().map(category => ({
-    ...category,
-    _category: category
-  }));
-}
+/* HOMEPAGE COMPANY LOGO */
 
 function fixAboutLogo() {
-  document.querySelectorAll('.home-service-card').forEach(card => {
-    const heading = card.querySelector('h3');
-    const image = card.querySelector('img');
+  document.querySelectorAll(".home-service-card").forEach(card => {
+    const heading = card.querySelector("h3");
+    const image = card.querySelector("img");
 
     if (
       heading &&
       image &&
-      heading.textContent.trim() === 'About Bull Moose'
+      heading.textContent.trim() === "About Bull Moose"
     ) {
-      image.style.objectFit = 'contain';
-      image.style.height = '240px';
-      image.style.width = '100%';
-      image.style.padding = '0';
-      image.style.backgroundColor = '#ffffff';
+      image.style.objectFit = "contain";
+      image.style.height = "240px";
+      image.style.width = "100%";
+      image.style.padding = "0";
+      image.style.backgroundColor = "#ffffff";
     }
   });
 }
 
-function createTopicButtons() {
-  const hero = $('hero');
-  if (!hero) return;
+/* SLIDESHOW TOPIC BUTTONS */
 
-  let nav = $('slideTopicButtons');
+function createTopicButtons() {
+  const hero = $("hero");
+  const slides = getSlides();
+
+  if (!hero || !slides.length) return;
+
+  let nav = $("slideTopicButtons");
 
   if (!nav) {
-    nav = document.createElement('nav');
-    nav.id = 'slideTopicButtons';
-    nav.className = 'topic-nav';
-    nav.setAttribute('aria-label', 'Slideshow topics');
-    hero.insertAdjacentElement('afterend', nav);
+    nav = document.createElement("nav");
+    nav.id = "slideTopicButtons";
+    nav.className = "topic-nav";
+    nav.setAttribute("aria-label", "Slideshow topics");
+
+    hero.insertAdjacentElement("afterend", nav);
   }
 
-  const list = getSlides();
+  nav.style.setProperty("--topic-count", slides.length);
+  nav.replaceChildren();
 
-  nav.style.setProperty('--topic-count', Math.max(1, list.length));
+  slides.forEach((slide, index) => {
+    const button = document.createElement("button");
 
-  nav.innerHTML = list.map((slide, index) => `
-    <button
-      class="topic-button ${index === current ? 'active' : ''}"
-      data-slide="${index}"
-      type="button"
-      aria-pressed="${index === current}">
-      ${escapeHTML(slide._category.label || slide.eyebrow || slide.title)}
-    </button>
-  `).join('');
+    button.type = "button";
+    button.className = "topic-button";
+    button.dataset.slide = String(index);
 
-  nav.querySelectorAll('.topic-button').forEach(button => {
-    button.addEventListener('click', () => {
-      showSlide(Number(button.dataset.slide), false);
+    button.textContent =
+      slide.label ||
+      slide.eyebrow ||
+      slide.title ||
+      `Topic ${index + 1}`;
+
+    button.addEventListener("click", () => {
+      showSlide(index, false);
       startSlideshow(10000);
     });
+
+    nav.appendChild(button);
   });
 
   updateTopicButtons();
 }
 
 function updateTopicButtons() {
-  const nav = $('slideTopicButtons');
+  const nav = $("slideTopicButtons");
+
   if (!nav) return;
 
-  nav.querySelectorAll('.topic-button').forEach((button, index) => {
+  nav.querySelectorAll(".topic-button").forEach((button, index) => {
     const active = index === current;
 
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-pressed', String(active));
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
   });
 }
 
-async function init() {
-  try {
-    const response = await fetch('/content/site.json', {
-      cache: 'no-store'
-    });
-
-    if (!response.ok) {
-      throw new Error('Could not load site content');
-    }
-
-    data = await response.json();
-  } catch (error) {
-    console.error('Could not load website content:', error);
-
-    data = {
-      categories: [],
-      slides: [],
-      settings: {},
-      business: {}
-    };
-  }
-
-  if ($('year')) {
-    $('year').textContent = new Date().getFullYear();
-  }
-
-  const business = data.business || {};
-
-  if ($('contactDetails')) {
-    $('contactDetails').textContent =
-      [business.phone, business.email].filter(Boolean).join(' · ');
-  }
-
-  fixAboutLogo();
-  createTopicButtons();
-
-  if (getSlides().length) {
-    await showSlide(0, false);
-    startSlideshow();
-  }
-
-  bindSlideshowGestures();
-  bindContactForm();
-  bindBtuForm();
-}
+/* DISPLAY SLIDES */
 
 async function showSlide(index, resetTimer = true) {
-  const list = getSlides();
-  if (!list.length) return;
+  const slides = getSlides();
 
-  current = (index + list.length) % list.length;
+  if (!slides.length) return;
 
-  const slide = list[current];
+  current =
+    ((index % slides.length) + slides.length) % slides.length;
+
+  const slide = slides[current];
   const token = ++slideChangeToken;
 
   if (resetTimer) {
@@ -160,66 +120,78 @@ async function showSlide(index, resetTimer = true) {
 
   updateTopicButtons();
 
-  const heroBg = $('heroBg');
-  const heroCopy = document.querySelector('.hero-copy');
+  const heroBg = $("heroBg");
+  const heroCopy = document.querySelector(".hero-copy");
+
+  /* Preload the photograph before displaying it. */
 
   if (slide.image) {
     const preload = new Image();
+
     preload.src = slide.image;
 
     try {
       await preload.decode();
-    } catch (error) {
-      // Continue if the image cannot be preloaded.
+    } catch {
+      // Continue if the photograph cannot be preloaded.
     }
   }
+
+  /* Prevent outdated requests from replacing newer slides. */
 
   if (token !== slideChangeToken) return;
 
   if (heroBg) {
     heroBg.style.backgroundImage = slide.image
-      ? `url("${slide.image}")`
-      : 'none';
+      ? `url(${JSON.stringify(slide.image)})`
+      : "none";
   }
 
   if (heroCopy) {
-    heroCopy.classList.add('slide-copy-changing');
+    heroCopy.classList.add("slide-copy-changing");
   }
 
   setTimeout(() => {
     if (token !== slideChangeToken) return;
 
-    if ($('slideEyebrow')) {
-      $('slideEyebrow').textContent = slide.eyebrow || '';
+    const eyebrow = $("slideEyebrow");
+    const title = $("slideTitle");
+    const description = $("slideDescription");
+    const link = $("slideLink");
+
+    if (eyebrow) {
+      eyebrow.textContent = slide.eyebrow || "";
     }
 
-    if ($('slideTitle')) {
-      $('slideTitle').textContent = slide.title || '';
+    if (title) {
+      title.textContent = slide.title || "";
     }
 
-    if ($('slideDescription')) {
-      $('slideDescription').textContent = slide.description || '';
+    if (description) {
+      description.textContent = slide.description || "";
     }
 
-    if ($('slideLink')) {
-      $('slideLink').textContent =
-        slide.buttonText || 'Learn more';
+    if (link) {
+      link.textContent = slide.buttonText || "Learn more";
 
-      $('slideLink').href =
-        slide.link || '/heat-pumps';
+      link.href = slide.link || "/heat-pumps";
 
-      $('slideLink').style.display =
-        slide.buttonText || slide.link ? 'inline-block' : 'none';
+      link.style.display =
+        slide.buttonText || slide.link
+          ? "inline-block"
+          : "none";
     }
 
     if (heroCopy) {
-      heroCopy.classList.remove('slide-copy-changing');
+      heroCopy.classList.remove("slide-copy-changing");
     }
   }, 250);
 }
 
+/* AUTOMATIC SLIDESHOW ROTATION */
+
 function stopSlideshow() {
-  if (timer) {
+  if (timer !== null) {
     clearTimeout(timer);
     timer = null;
   }
@@ -228,156 +200,154 @@ function stopSlideshow() {
 function startSlideshow(initialDelay = null) {
   stopSlideshow();
 
-  const list = getSlides();
+  const slides = getSlides();
 
   if (
-    list.length > 1 &&
-    data.settings?.autoRotate !== false
+    slides.length <= 1 ||
+    data.settings?.autoRotate === false
   ) {
-    const normalDelay =
-      Number(data.settings?.slideInterval) || 5000;
-
-    timer = setTimeout(() => {
-      showSlide(current + 1, false);
-      startSlideshow();
-    }, initialDelay ?? normalDelay);
+    return;
   }
+
+  const configuredDelay = Number(data.settings?.slideInterval);
+
+  const normalDelay =
+    Number.isFinite(configuredDelay) && configuredDelay >= 3000
+      ? configuredDelay
+      : 5000;
+
+  timer = setTimeout(() => {
+    showSlide(current + 1, false);
+    startSlideshow();
+  }, initialDelay ?? normalDelay);
 }
 
-/* Slideshow navigation without press-to-pause behavior */
+/* SLIDESHOW TOUCH AND POINTER NAVIGATION */
+
 function bindSlideshowGestures() {
-  const hero = $('hero');
+  const hero = $("hero");
+
   if (!hero) return;
 
-  hero.addEventListener('pointerdown', event => {
-    if (event.target.closest('a')) return;
+  hero.addEventListener("pointerdown", event => {
+    pointerStart = null;
+
+    if (
+      !event.isPrimary ||
+      event.button !== 0 ||
+      event.target.closest("a, button")
+    ) {
+      return;
+    }
 
     pointerStart = {
+      id: event.pointerId,
       x: event.clientX,
       y: event.clientY,
       time: Date.now()
     };
   });
 
-  hero.addEventListener('pointerup', event => {
-    if (!pointerStart) return;
+  hero.addEventListener("pointerup", event => {
+    if (
+      !pointerStart ||
+      pointerStart.id !== event.pointerId
+    ) {
+      return;
+    }
 
-    const dx = event.clientX - pointerStart.x;
-    const dy = event.clientY - pointerStart.y;
-    const elapsed = Date.now() - pointerStart.time;
+    const start = pointerStart;
 
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+    pointerStart = null;
+
+    if (event.target.closest("a, button")) return;
+
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    const elapsed = Date.now() - start.time;
+
+    /* Horizontal swipe. */
+
+    if (
+      Math.abs(dx) > 40 &&
+      Math.abs(dx) > Math.abs(dy)
+    ) {
       showSlide(current + (dx < 0 ? 1 : -1));
-    } else if (
+      return;
+    }
+
+    /* Tap the left or right side of the slideshow. */
+
+    if (
       Math.abs(dx) < 12 &&
       Math.abs(dy) < 12 &&
       elapsed < 500 &&
-      !event.target.closest('.hero-copy')
+      !event.target.closest(".hero-copy")
     ) {
       const rect = hero.getBoundingClientRect();
 
-      showSlide(
-        current +
-        (event.clientX < rect.left + rect.width / 2 ? -1 : 1)
-      );
+      const direction =
+        event.clientX < rect.left + rect.width / 2
+          ? -1
+          : 1;
+
+      showSlide(current + direction);
     }
+  });
 
+  hero.addEventListener("pointercancel", () => {
     pointerStart = null;
   });
 
-  hero.addEventListener('pointercancel', () => {
-    pointerStart = null;
+  hero.addEventListener("pointerleave", event => {
+    if (event.pointerType === "mouse") {
+      pointerStart = null;
+    }
   });
 
-  hero.addEventListener('contextmenu', event => {
+  hero.addEventListener("contextmenu", event => {
     event.preventDefault();
   });
 }
 
-function bindContactForm() {
-  const form = $('contactForm');
-  if (!form) return;
+/* LOAD WEBSITE CONTENT AND INITIALIZE */
 
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
+async function init() {
+  fixAboutLogo();
 
-    const formData = new FormData(form);
-    const endpoint = data.settings?.formspreeEndpoint;
+  if (!$("hero")) return;
 
-    if (endpoint) {
-      try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          body: formData,
-          headers: { Accept: 'application/json' }
-        });
+  try {
+    const response = await fetch("/content/site.json", {
+      cache: "no-store"
+    });
 
-        if (!response.ok) {
-          throw new Error('Submission failed');
-        }
-
-        if ($('formNote')) {
-          $('formNote').textContent =
-            'Thank you. Your request was submitted.';
-        }
-
-        form.reset();
-        return;
-      } catch (error) {
-        if ($('formNote')) {
-          $('formNote').textContent =
-            'Online submission failed. Opening an email draft instead.';
-        }
-      }
+    if (!response.ok) {
+      throw new Error("Could not load site content");
     }
 
-    const subject = encodeURIComponent(
-      'Website estimate request - ' +
-      (formData.get('name') || '')
-    );
+    data = await response.json();
 
-    const body = encodeURIComponent(
-      [...formData.entries()]
-        .map(([key, value]) => `${key}: ${value}`)
-        .join('\n')
-    );
-
-    const email =
-      data.business?.email || 'bullmooseclimate@gmail.com';
-
-    window.location.href =
-      `mailto:${email}?subject=${subject}&body=${body}`;
-  });
-}
-
-function bindBtuForm() {
-  const form = $('btuForm');
-  if (!form) return;
-
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-
-    const squareFeet = Number($('sqft')?.value);
-    const ceiling = Number($('ceiling')?.value);
-    const insulation = Number($('insulation')?.value);
-    const windows = Number($('windows')?.value);
-
-    const raw = squareFeet * 25 * ceiling * insulation * windows;
-
-    const low = Math.round(raw * 0.85 / 1000) * 1000;
-    const high = Math.round(raw * 1.15 / 1000) * 1000;
-
-    const message =
-      `Very rough planning estimate: ${low.toLocaleString()}–${high.toLocaleString()} BTU/hr. Not a heat-loss calculation or equipment recommendation.`;
-
-    if ($('btuResult')) {
-      $('btuResult').textContent = message;
+    if (!data || typeof data !== "object") {
+      throw new Error("Invalid website content");
     }
+  } catch (error) {
+    console.error("Could not load website content:", error);
 
-    if ($('btuHidden')) {
-      $('btuHidden').value = message;
-    }
-  });
+    data = {
+      categories: [],
+      settings: {}
+    };
+  }
+
+  if (!getSlides().length) return;
+
+  createTopicButtons();
+
+  await showSlide(0, false);
+
+  bindSlideshowGestures();
+  startSlideshow();
 }
 
 init();
