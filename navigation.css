@@ -1,4 +1,4 @@
-/* LOAD THE SAME FONTS USED BY THE HOMEPAGE */
+/* SITE FONTS */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 /* SITE-WIDE TYPOGRAPHY */
@@ -38,7 +38,7 @@ button {
   font-family: "DM Sans", sans-serif;
 }
 
-/* CONSISTENT COMPANY HEADER */
+/* COMPANY HEADER */
 .header {
   position: relative;
   z-index: 100;
@@ -89,7 +89,7 @@ button {
   color: #282925;
 }
 
-/* NAVIGATION */
+/* MAIN NAVIGATION */
 .header nav.bm-main-nav {
   display: flex;
   align-items: center;
@@ -139,7 +139,7 @@ button {
   background: #fff;
   border: 1px solid #e8e3da;
   border-radius: 6px;
-  box-shadow: 0 12px 28px rgba(0,0,0,.14);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .14);
   z-index: 200;
 }
 
@@ -162,7 +162,15 @@ button {
   color: #1e557d;
 }
 
-/* PAGE HEROES */
+.menu span {
+  display: block;
+  width: 23px;
+  height: 2px;
+  margin: 5px auto;
+  background: #282925;
+}
+
+/* INTERIOR PAGE HEROES */
 .bm-page-hero {
   background: #ebe8df;
   text-align: center;
@@ -207,11 +215,6 @@ button {
 .bm-page-intro {
   max-width: 850px;
   margin: 0 auto 28px;
-}
-
-.bm-page-intro h2,
-.bm-content-card h3 {
-  font-weight: 600;
 }
 
 .bm-page-intro h2 {
@@ -304,6 +307,7 @@ button {
   font-size: 13px;
 }
 
+/* ACTION BUTTONS */
 .bm-action {
   display: inline-block;
   background: #245b80;
@@ -327,6 +331,17 @@ button {
 .bm-action-light:hover {
   background: #eaf1f5;
   color: #183f5b !important;
+}
+
+.bm-page-links a.bm-action {
+  background: #245b80;
+  color: #fff !important;
+  border: 1px solid #245b80;
+}
+
+.bm-page-links a.bm-action:hover {
+  background: #183f5b;
+  color: #fff !important;
 }
 
 /* PAGE CALL TO ACTION */
@@ -392,7 +407,7 @@ button {
   color: #286b9b;
 }
 
-/* FOOTER */
+/* FOOTER FOUNDATION */
 footer,
 .bm-footer,
 .footer {
@@ -404,6 +419,25 @@ footer,
   font-size: 13px;
 }
 
+footer p,
+footer small {
+  font-size: 11px;
+  color: #bbb;
+}
+
+footer small {
+  display: block;
+  margin-top: 8px;
+}
+
+footer.footer {
+  box-sizing: border-box;
+  padding: 28px 18px 20px;
+  padding-left: max(18px, calc((100% - 1100px) / 2));
+  padding-right: max(18px, calc((100% - 1100px) / 2));
+}
+
+/* LEGACY FOOTER BRAND COMPONENT */
 .footer-brand {
   display: flex;
   align-items: center;
@@ -449,17 +483,7 @@ footer,
   letter-spacing: .16em;
 }
 
-footer p,
-footer small {
-  font-size: 11px;
-  color: #bbb;
-}
-
-footer small {
-  display: block;
-  margin-top: 8px;
-}
-
+/* FOOTER LOGO AND COMPANY INFORMATION */
 .footer-logo {
   display: inline-block;
   margin: 0 auto 8px;
@@ -476,6 +500,26 @@ footer small {
   background: transparent;
 }
 
+footer.footer .footer-logo {
+  margin: 0 auto 4px;
+}
+
+footer.footer .footer-logo img {
+  width: clamp(300px, 28vw, 410px);
+  height: auto;
+  max-width: 88vw;
+  max-height: 210px;
+}
+
+footer.footer .footer-company-name {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 4px 0 5px;
+  text-align: center;
+}
+
 .footer-tagline {
   margin: 0 0 15px;
   color: #d1d1cb;
@@ -483,6 +527,12 @@ footer small {
   line-height: 1.5;
 }
 
+footer.footer .footer-tagline {
+  font-size: 10px;
+  margin-bottom: 14px;
+}
+
+/* FOOTER CONTACT BUTTONS */
 .footer-contact-icons {
   display: flex;
   justify-content: center;
@@ -499,7 +549,7 @@ footer small {
   gap: 9px;
   min-height: 42px;
   padding: 9px 15px;
-  border: 1px solid rgba(220, 230, 235, 0.55);
+  border: 1px solid rgba(220, 230, 235, .55);
   border-radius: 5px;
   color: #e3e9ed;
   font-size: 13px;
@@ -509,7 +559,7 @@ footer small {
 }
 
 .footer-contact-icons a:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, .09);
   border-color: #fff;
   color: #fff;
 }
@@ -531,6 +581,13 @@ footer small {
   stroke-linejoin: round;
 }
 
+footer.footer .footer-contact-icons a {
+  font-size: 14px;
+  min-height: 44px;
+  padding: 10px 16px;
+}
+
+/* SPANISH FOOTER BUTTON */
 .footer-spanish-link {
   display: inline-flex;
   align-items: center;
@@ -547,7 +604,7 @@ footer small {
   font-weight: 600;
   line-height: 1.3;
   text-decoration: none;
-  transition: background 0.2s ease;
+  transition: background .2s ease;
 }
 
 .footer-spanish-link strong {
@@ -560,6 +617,16 @@ footer small {
   text-decoration: none;
 }
 
+footer.footer .footer-spanish-link {
+  font-size: 13px;
+  padding: 10px 16px;
+}
+
+footer.footer .footer-spanish-link strong {
+  font-size: 14px;
+}
+
+/* FOOTER COPYRIGHT */
 .footer-copyright {
   display: block;
   margin-top: 2px;
@@ -568,12 +635,28 @@ footer small {
   line-height: 1.4;
 }
 
-/* CONTACT LINKS AND ICONS */
+footer.footer .footer-copyright {
+  font-size: 9px;
+}
+
+/* SHARED CONTACT LINKS */
 .bm-contact-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid #286b9b;
+  border-radius: 5px;
+  background: transparent;
+  color: #245b80;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
   text-decoration: none;
+  box-sizing: border-box;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
 
 .bm-contact-link svg,
@@ -609,16 +692,26 @@ footer small {
   text-decoration: underline;
 }
 
-/* MENU ICON */
-.menu span {
-  display: block;
-  width: 23px;
-  height: 2px;
-  margin: 5px auto;
-  background: #282925;
+.bm-contact-link:hover {
+  background: #eef4f7;
+  border-color: #1e557d;
+  color: #183f5b;
 }
 
-/* TABLET */
+.bm-page-cta .bm-contact-link,
+.contact .bm-contact-link {
+  border-color: rgba(255, 255, 255, .75);
+  color: #fff !important;
+}
+
+.bm-page-cta .bm-contact-link:hover,
+.contact .bm-contact-link:hover {
+  background: rgba(255, 255, 255, .10);
+  border-color: #fff;
+  color: #fff !important;
+}
+
+/* TABLET BRANDING */
 @media (min-width: 761px) and (max-width: 1100px) {
   .header .brand {
     gap: 10px;
@@ -646,7 +739,7 @@ footer small {
   }
 }
 
-/* MOBILE NAVIGATION */
+/* MOBILE LAYOUT */
 @media (max-width: 760px) {
   .header .brand {
     gap: 8px;
@@ -679,7 +772,7 @@ footer small {
     gap: 0;
     max-height: calc(100vh - 80px);
     overflow-y: auto;
-    box-shadow: 0 12px 20px rgba(0,0,0,.12);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, .12);
   }
 
   .header nav.bm-main-nav.open {
@@ -769,10 +862,6 @@ footer small {
     font-size: 12px;
   }
 
-  footer.footer {
-    padding: 22px 14px 16px;
-  }
-
   .footer-logo img {
     width: 185px;
     height: 74px;
@@ -782,210 +871,7 @@ footer small {
     font-size: 12px;
     margin-bottom: 12px;
   }
-}
 
-/* TABLET INFORMATION CARD LAYOUT */
-@media (max-width: 900px) {
-  .bm-content-grid,
-  .bm-page-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* PHONE INFORMATION CARD LAYOUT */
-@media (max-width: 600px) {
-  .bm-content-grid,
-  .bm-page-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* SMALL LANDSCAPE SCREENS */
-@media (orientation: landscape) and (max-height: 550px) {
-  .header .brand {
-    gap: 8px;
-  }
-
-  .header .brand img {
-    width: 125px;
-    height: 80px;
-  }
-
-  .header .brand-name strong {
-    font-size: 24px;
-  }
-
-  .header .brand-name > span {
-    font-size: 10px;
-    letter-spacing: .12em;
-  }
-}
-/* CONSISTENT OUTLINED CONTACT LINKS */
-.bm-contact-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 9px 15px;
-  border: 1px solid #286b9b;
-  border-radius: 5px;
-  background: transparent;
-  color: #245b80;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  text-decoration: none;
-  box-sizing: border-box;
-  transition: background .2s ease, border-color .2s ease, color .2s ease;
-}
-
-/* Light backgrounds */
-.bm-contact-link:hover {
-  background: #eef4f7;
-  border-color: #1e557d;
-  color: #183f5b;
-}
-
-/* Dark backgrounds */
-.bm-page-cta .bm-contact-link,
-.contact .bm-contact-link {
-  border-color: rgba(255,255,255,.75);
-  color: #fff !important;
-}
-
-.bm-page-cta .bm-contact-link:hover,
-.contact .bm-contact-link:hover {
-  background: rgba(255,255,255,.10);
-  border-color: #fff;
-  color: #fff !important;
-}
-/* Keep blue action buttons readable */
-.bm-page-links a.bm-action {
-  background: #245b80;
-  color: #fff !important;
-  border: 1px solid #245b80;
-}
-
-.bm-page-links a.bm-action:hover {
-  background: #183f5b;
-  color: #fff !important;
-}
-/* RESPONSIVE HEADER AND FOOTER IMPROVEMENTS */
-
-/* Larger, better-proportioned desktop header */
-@media (min-width: 1101px) {
-  .header {
-    min-height: 170px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-    gap: 12px;
-  }
-
-  .header .brand {
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  .header .brand img {
-    width: 235px;
-    height: 155px;
-  }
-
-  .header .brand-name strong {
-    font-size: 46px;
-  }
-
-  .header .brand-name > span {
-    font-size: 16px;
-  }
-
-  .header nav.bm-main-nav {
-    margin-left: 0;
-  }
-}
-
-/* Additional scaling for wider desktops */
-@media (min-width: 1450px) {
-  .header {
-    min-height: 190px;
-  }
-
-  .header .brand img {
-    width: 260px;
-    height: 170px;
-  }
-
-  .header .brand-name strong {
-    font-size: 50px;
-  }
-
-  .header .brand-name > span {
-    font-size: 17px;
-  }
-}
-
-/* Balanced footer on all screen sizes */
-footer.footer {
-  box-sizing: border-box;
-  padding: 28px 18px 20px;
-  padding-left: max(18px, calc((100% - 1100px) / 2));
-  padding-right: max(18px, calc((100% - 1100px) / 2));
-}
-
-/* More prominent footer logo */
-footer.footer .footer-logo {
-  margin: 0 auto 4px;
-}
-
-footer.footer .footer-logo img {
-  width: clamp(300px, 28vw, 410px);
-  height: auto;
-  max-width: 88vw;
-  max-height: 210px;
-}
-
-/* Company name */
-footer.footer .footer-company-name {
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.3;
-  margin: 4px 0 5px;
-  text-align: center;
-}
-
-/* Residential heat-pump tagline */
-footer.footer .footer-tagline {
-  font-size: 10px;
-  line-height: 1.5;
-  margin-bottom: 14px;
-}
-
-/* Contact buttons */
-footer.footer .footer-contact-icons a {
-  font-size: 14px;
-  min-height: 44px;
-  padding: 10px 16px;
-}
-
-/* Spanish-language button */
-footer.footer .footer-spanish-link {
-  font-size: 13px;
-  padding: 10px 16px;
-}
-
-footer.footer .footer-spanish-link strong {
-  font-size: 14px;
-}
-
-/* Copyright */
-footer.footer .footer-copyright {
-  font-size: 9px;
-}
-
-/* Mobile footer adjustments */
-@media (max-width: 760px) {
   footer.footer {
     padding: 24px 16px 18px;
   }
@@ -1024,26 +910,131 @@ footer.footer .footer-copyright {
   }
 }
 
+/* RESPONSIVE INFORMATION CARDS */
+@media (max-width: 900px) {
+  .bm-content-grid,
+  .bm-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
+@media (max-width: 600px) {
+  .bm-content-grid,
+  .bm-page-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
-/* DESKTOP TYPOGRAPHY AND BUTTON IMPROVEMENTS */
+/* SMALL LANDSCAPE SCREENS */
+@media (orientation: landscape) and (max-height: 550px) {
+  .header .brand {
+    gap: 8px;
+  }
 
+  .header .brand img {
+    width: 125px;
+    height: 80px;
+  }
+
+  .header .brand-name strong {
+    font-size: 24px;
+  }
+
+  .header .brand-name > span {
+    font-size: 10px;
+    letter-spacing: .12em;
+  }
+}
+
+/* DESKTOP BRANDING */
+@media (min-width: 1101px) {
+  .header {
+    min-height: 170px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 12px;
+  }
+
+  .header .brand {
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .header .brand img {
+    width: 235px;
+    height: 155px;
+  }
+
+  .header .brand-name strong {
+    font-size: 46px;
+  }
+
+  .header .brand-name > span {
+    font-size: 16px;
+  }
+
+  .header nav.bm-main-nav {
+    margin-left: 0;
+  }
+}
+
+/* WIDE DESKTOP BRANDING */
+@media (min-width: 1450px) {
+  .header {
+    min-height: 190px;
+  }
+
+  .header .brand img {
+    width: 260px;
+    height: 170px;
+  }
+
+  .header .brand-name strong {
+    font-size: 50px;
+  }
+
+  .header .brand-name > span {
+    font-size: 17px;
+  }
+}
+
+/* DESKTOP TYPOGRAPHY AND LAYOUT */
 @media (min-width: 1101px) and (min-height: 551px) and (hover: hover) and (pointer: fine) {
 
-  /* General reading text */
   body {
     font-size: 19px;
     line-height: 1.65;
   }
 
-  /* Header navigation */
+  /* Two-level desktop navigation */
   .header nav.bm-main-nav {
-    gap: clamp(8px, 0.8vw, 14px);
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 1vw, 20px);
+    padding-top: 52px;
+    margin-left: -25px;
+    margin-right: 25px;
+    min-width: 0;
+    transform: translateY(20px);
   }
 
   .header nav.bm-main-nav > a,
   .header .bm-nav-line > a {
-    font-size: 17px;
+    font-size: clamp(12px, 1.08vw, 16px);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .header .bm-nav-group {
+    flex-shrink: 0;
+  }
+
+  .header .bm-submenu-toggle {
+    padding: 5px;
   }
 
   .bm-dropdown a {
@@ -1051,46 +1042,70 @@ footer.footer .footer-copyright {
   }
 
   .header nav.bm-main-nav .cta {
-    font-size: 18px;
-    padding: 12px 15px;
+    font-size: 15px;
+    padding: 10px 13px;
   }
 
-  /* Small uppercase section labels */
+  .header nav.bm-main-nav > a.cta {
+    position: absolute;
+    top: -20px;
+    right: 0;
+    margin: 0;
+    font-size: 16px;
+    padding: 10px 18px;
+    white-space: nowrap;
+  }
+
+  /* Section labels */
   .eyebrow,
   .bm-page-hero .eyebrow {
     font-size: 12px;
   }
-  /* Slideshow section label */
+
+  /* Homepage slideshow */
   .hero .hero-copy .eyebrow {
     font-size: 15px;
   }
 
-  /* Slideshow descriptions */
   .hero .hero-copy > p:not(.eyebrow) {
     font-size: 23px;
     line-height: 1.6;
     max-width: 580px;
   }
 
-  /* Slideshow main button */
   #slideLink {
     font-size: 20px;
     padding: 12px 20px;
   }
 
-  /* Floating estimate button */
   .hero-estimate-button {
     font-size: 18px;
     padding: 10px 16px;
   }
 
-  /* Comfort Solutions category buttons */
+  .hero .hero-estimate-button {
+    font-size: 15px;
+    padding: 8px 13px;
+    min-height: 38px;
+  }
+
+  /* Slideshow topic navigation */
   .topic-button {
     font-size: 18px;
     padding: 12px 10px;
   }
 
-  /* Preserve service card descriptions */
+  .topic-nav {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .topic-nav .topic-button {
+    font-size: 15px;
+    padding: 9px 10px;
+  }
+
+  /* Card descriptions */
   .category-item p,
   .card p,
   .bm-content-card p,
@@ -1100,7 +1115,7 @@ footer.footer .footer-copyright {
     line-height: 1.6;
   }
 
-  /* Learn More and informational links */
+  /* Informational links */
   .category-item a,
   .textlink,
   .bm-page-link,
@@ -1111,7 +1126,7 @@ footer.footer .footer-copyright {
     font-size: 17px;
   }
 
-  /* Preserve interior page descriptions */
+  /* Interior page descriptions */
   .bm-page-hero p:not(.eyebrow),
   .bm-page-intro p,
   .bm-page-cta p {
@@ -1129,13 +1144,12 @@ footer.footer .footer-copyright {
     padding: 12px 18px;
   }
 
-  /* Contact links */
   .bm-contact-link,
   .bm-contact-inline a {
     font-size: 17px;
   }
 
-  /* Preserve form labels and input fields */
+  /* Form readability */
   .panel label,
   .contact-form label,
   .bm-estimate-form label {
@@ -1156,49 +1170,8 @@ footer.footer .footer-copyright {
   .bm-estimate-form #formMessage {
     font-size: 13px;
   }
-}
 
-
-/* DESKTOP LAYOUT AND READABILITY REFINEMENTS */
-
-@media (min-width: 1101px) and (min-height: 551px) and (hover: hover) and (pointer: fine) {
-
-  /* Restore comfortable header navigation */
-  .header nav.bm-main-nav {
-    gap: clamp(6px, 0.65vw, 12px);
-    flex-wrap: wrap;
-    min-width: 0;
-  }
-
-  .header nav.bm-main-nav > a,
-  .header .bm-nav-line > a {
-    font-size: 14px;
-  }
-
-  .header nav.bm-main-nav .cta {
-    font-size: 15px;
-    padding: 10px 13px;
-  }
-
-  /* More compact slideshow estimate button */
-  .hero .hero-estimate-button {
-    font-size: 15px;
-    padding: 8px 13px;
-    min-height: 38px;
-  }
-
-  /* Slideshow category navigation */
-  .topic-nav {
-    padding-top: 15px;
-    padding-bottom: 15px;
-  }
-
-  .topic-nav .topic-button {
-    font-size: 15px;
-    padding: 9px 10px;
-  }
-
-  /* Wider Comfort Solutions service grid */
+  /* Homepage service grid */
   #home-services.home-services {
     padding-left: clamp(24px, 4vw, 60px);
     padding-right: clamp(24px, 4vw, 60px);
@@ -1209,197 +1182,24 @@ footer.footer .footer-copyright {
     gap: 20px;
   }
 
-  /* Larger service card images */
   #home-services .home-service-card img {
     height: 220px;
   }
 
-  /* Service card titles */
   #home-services .home-service-copy h3 {
     font-size: 29px;
     line-height: 1.15;
   }
 
-  /* Service card descriptions */
   #home-services .home-service-copy p {
     font-size: 17px;
     line-height: 1.6;
   }
 
-  /* Learn More buttons */
   #home-services .home-service-actions a {
     font-size: 15px;
     padding: 9px 15px;
   }
 
-  /* Comfortable service-area paragraph width */
   #service-area > p:not(.eyebrow) {
-    max-width: 880px;
-    margin: 0 auto 22px;
-    line-height: 1.7;
-  }
-}
-
-
-/* TWO-LEVEL DESKTOP HEADER */
-
-@media (min-width: 1101px) and (min-height: 551px) and (hover: hover) and (pointer: fine) {
-
-  .header nav.bm-main-nav {
-    position: relative;
-    display: flex;
-    flex: 1 1 auto;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: clamp(8px, 1vw, 20px);
-    padding-top: 52px;
-    margin-left: 0;
-    min-width: 0;
-  }
-
-  /* Keep every navigation link on one line */
-  .header nav.bm-main-nav > a,
-  .header .bm-nav-line > a {
-    font-size: clamp(12px, 1.08vw, 16px);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .header .bm-nav-group {
-    flex-shrink: 0;
-  }
-
-  .header .bm-submenu-toggle {
-    padding: 5px;
-  }
-
-  /* Move estimate button to upper right */
-  .header nav.bm-main-nav > a.cta {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin: 0;
-    font-size: 16px;
-    padding: 10px 18px;
-    white-space: nowrap;
-  }
-}
-
-
-/* DESKTOP HEADER SPACING REFINEMENT */
-
-@media (min-width: 1101px) and (min-height: 551px) and (hover: hover) and (pointer: fine) {
-
-  .header nav.bm-main-nav {
-    margin-left: -25px;
-    margin-right: 25px;
-    transform: translateY(20px);
-  }
-
-  .header nav.bm-main-nav > a.cta {
-    top: -20px;
-  }
-}
-
-
-/* RESPONSIVE HEADER BREAKPOINT CORRECTION */
-
-@media (min-width: 1101px) and (max-width: 1299px),
-       (min-width: 1101px) and (hover: none),
-       (min-width: 1101px) and (pointer: coarse) {
-
-  .header {
-    position: relative;
-    flex-wrap: nowrap !important;
-    justify-content: space-between !important;
-  }
-
-  .header .menu {
-    display: block !important;
-    flex-shrink: 0;
-    margin-left: auto;
-    position: relative;
-    z-index: 302;
-  }
-
-  .header nav.bm-main-nav {
-    display: none !important;
-    position: absolute;
-    top: calc(100% + 6px);
-    left: auto !important;
-    right: 10px !important;
-    width: 280px !important;
-    max-width: calc(100vw - 20px);
-    margin: 0 !important;
-    padding: 10px 14px;
-    transform: none;
-    background: #fff;
-    border: 1px solid #e8e3da;
-    border-radius: 8px;
-    box-shadow: 0 10px 28px rgba(0,0,0,.18);
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start !important;
-    gap: 0;
-    max-height: calc(100vh - 200px);
-    overflow-y: auto;
-    box-sizing: border-box;
-    z-index: 301;
-  }
-
-  .header nav.bm-main-nav.open {
-    display: flex !important;
-  }
-
-  .header nav.bm-main-nav > a,
-  .header nav.bm-main-nav .bm-nav-line {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    padding: 12px 8px;
-    text-align: left !important;
-    border-bottom: 1px solid #eee;
-    box-sizing: border-box;
-    white-space: normal;
-  }
-
-  .header nav.bm-main-nav > a,
-  .header nav.bm-main-nav .bm-nav-line > a {
-    font-size: 14px;
-  }
-
-  .header nav.bm-main-nav .bm-nav-line > a {
-    flex: 1;
-  }
-
-  .header nav.bm-main-nav .bm-nav-group {
-    width: 100%;
-  }
-
-  .header nav.bm-main-nav .bm-dropdown {
-    position: static;
-    width: 100%;
-    min-width: 0;
-    padding: 4px 0 8px 12px;
-    border: 0;
-    box-shadow: none;
-    box-sizing: border-box;
-  }
-
-  .header nav.bm-main-nav .bm-dropdown a {
-    display: block;
-    padding: 10px;
-    font-size: 13px;
-  }
-
-  .header nav.bm-main-nav > a.cta {
-    position: static;
-    justify-content: center;
-    margin-top: 10px;
-    padding: 12px;
-    font-size: 15px;
-    border-bottom: 0;
-  }
-       }
-
+    
