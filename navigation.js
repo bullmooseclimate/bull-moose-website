@@ -1,5 +1,7 @@
 
 (() => {
+  "use strict";
+
   const logoPath = "/assets/bmcs%20tran.png";
   const footerLogoPath = "/assets/logo-white.png";
 
@@ -12,7 +14,8 @@
     <img
       class="bm-whatsapp-icon"
       src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
-      alt="WhatsApp"
+      alt=""
+      aria-hidden="true"
       width="23"
       height="23"
     >
@@ -37,9 +40,12 @@
     <div class="bm-nav-group">
       <div class="bm-nav-line">
         <a href="/heat-pumps">Heat Pumps</a>
-        <button class="bm-submenu-toggle" type="button"
+        <button
+          class="bm-submenu-toggle"
+          type="button"
           aria-label="Open Heat Pumps submenu"
-          aria-expanded="false">⌄</button>
+          aria-expanded="false"
+        >⌄</button>
       </div>
 
       <div class="bm-dropdown" hidden>
@@ -84,9 +90,13 @@
     "about bull moose": "/about"
   };
 
+  /* SHARED CONTACT ICONS */
+
   function isWhatsApp(link) {
     const href = (link.getAttribute("href") || "").toLowerCase();
-    return href.includes("wa.me") || href.includes("whatsapp");
+
+    return href.includes("wa.me") ||
+      href.includes("whatsapp");
   }
 
   function iconForLink(link) {
@@ -99,86 +109,34 @@
     return "";
   }
 
-  function installContactStyles() {
-    if (document.getElementById("bm-contact-icon-fixes")) return;
+  function addContactIcons() {
+    document.querySelectorAll(
+      'a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"], a[href*="whatsapp"]'
+    ).forEach(link => {
+      if (link.dataset.contactIconAdded) return;
 
-    const style = document.createElement("style");
-    style.id = "bm-contact-icon-fixes";
+      if (isWhatsApp(link)) {
+        link.querySelectorAll("svg").forEach(icon => {
+          icon.remove();
+        });
 
-    style.textContent = `
-      .bm-whatsapp-icon {
-        display: inline-block !important;
-        width: 23px !important;
-        height: 23px !important;
-        min-width: 23px !important;
-        max-width: 23px !important;
-        object-fit: contain !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        border: 0 !important;
-        outline: 0 !important;
-        background: none !important;
-        box-shadow: none !important;
-        vertical-align: middle !important;
-        flex: 0 0 23px !important;
+        if (!link.querySelector("img.bm-whatsapp-icon")) {
+          link.insertAdjacentHTML("afterbegin", whatsappIcon);
+        }
+      } else {
+        const icon = iconForLink(link);
+
+        if (icon && !link.querySelector("svg")) {
+          link.insertAdjacentHTML("afterbegin", icon);
+        }
       }
 
-      .bm-contact-inline a,
-      .footer-contact-icons a {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .bm-contact-inline svg,
-      .footer-contact-icons svg {
-        width: 23px;
-        height: 23px;
-        min-width: 23px;
-        flex: 0 0 23px;
-      }
-
-      .bm-contact-inline img,
-      .footer-contact-icons img {
-        vertical-align: middle;
-      }
-
-      .bm-card-image-link {
-        display: block;
-        cursor: pointer;
-      }
-
-      .bm-card-image-link img {
-        cursor: pointer;
-      }
-
-      .bm-card-title-link {
-        display: inline !important;
-        font-family: "Cormorant Garamond", Georgia, serif !important;
-        font-size: 26px !important;
-        font-weight: 600 !important;
-        line-height: 1.05 !important;
-        letter-spacing: normal !important;
-        color: #282925 !important;
-        text-decoration: none !important;
-        text-transform: none !important;
-        cursor: pointer;
-      }
-
-      .bm-card-title-link:hover {
-        color: #282925 !important;
-        text-decoration: none !important;
-      }
-
-      .bm-card-image-link:focus-visible,
-      .bm-card-title-link:focus-visible {
-        outline: 3px solid #286b9b;
-        outline-offset: 3px;
-      }
-    `;
-
-    document.head.appendChild(style);
+      link.classList.add("bm-contact-link");
+      link.dataset.contactIconAdded = "true";
+    });
   }
+
+  /* INTERNAL LINK NORMALIZATION */
 
   function normalizeTitle(title) {
     return title
@@ -195,11 +153,25 @@
       .replace(/^\/index$/, "") || "/";
   }
 
-  function getCardDestination(card) {
-    const currentPage = normalizePath(window.location.pathname);
+  function isCurrentPage(href) {
+    try {
+      const target = new URL(href, window.location.href);
 
+      return (
+        target.origin === window.location.origin &&
+        normalizePath(target.pathname) ===
+          normalizePath(window.location.pathname)
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  /* CLICKABLE SERVICE AND PRODUCT CARDS */
+
+  function getCardDestination(card) {
     const actionLink = card.querySelector(
-      ".home-service-learn, .bm-page-link, .bm-action, .bm-page-card a[href], a[href]"
+      ".home-service-learn, .bm-action, a[href]"
     );
 
     if (actionLink) {
@@ -208,16 +180,19 @@
       if (href && href !== "#") {
         if (href.startsWith("#")) return href;
 
-        const target = new URL(href, window.location.href);
+        try {
+          const target = new URL(href, window.location.href);
 
-        if (
-          target.origin === window.location.origin &&
-          normalizePath(target.pathname) === currentPage
-        ) {
+          if (!["http:", "https:"].includes(target.protocol)) {
+            return null;
+          }
+
+          if (isCurrentPage(href)) return null;
+
+          return href;
+        } catch {
           return null;
         }
-
-        return href;
       }
     }
 
@@ -228,16 +203,8 @@
     const title = normalizeTitle(heading.textContent);
     const destination = cardDestinations[title];
 
-    if (!destination) return null;
-
-    const target = new URL(destination, window.location.href);
-
-    if (
-      target.origin === window.location.origin &&
-      normalizePath(target.pathname) === currentPage
-    ) {
-      return null;
-    }
+    if (typeof destination !== "string") return null;
+    if (isCurrentPage(destination)) return null;
 
     return destination;
   }
@@ -294,60 +261,7 @@
     });
   }
 
-  function addContactIcons() {
-    document.querySelectorAll(
-      'a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"], a[href*="whatsapp"]'
-    ).forEach(link => {
-      if (isWhatsApp(link)) {
-        link.querySelectorAll("svg").forEach(icon => icon.remove());
-
-        if (!link.querySelector("img.bm-whatsapp-icon")) {
-          link.insertAdjacentHTML("afterbegin", whatsappIcon);
-        }
-      } else if (!link.dataset.contactIconAdded) {
-        const icon = iconForLink(link);
-
-        if (icon && !link.querySelector("svg")) {
-          link.insertAdjacentHTML("afterbegin", icon);
-        }
-      }
-
-      link.classList.add("bm-contact-link");
-      link.dataset.contactIconAdded = "true";
-    });
-
-    const contactDetails = document.getElementById("contactDetails");
-
-    if (
-      contactDetails &&
-      contactDetails.textContent.trim() &&
-      !contactDetails.dataset.contactLinksAdded
-    ) {
-      contactDetails.innerHTML = `
-        <span class="bm-contact-inline">
-          <a class="bm-contact-link" href="tel:${phoneNumber}">
-            ${icons.phone}
-            <span>${phoneDisplay}</span>
-          </a>
-
-          <a class="bm-contact-link"
-             href="${whatsappUrl}"
-             target="_blank"
-             rel="noopener">
-            ${whatsappIcon}
-            <span>WhatsApp</span>
-          </a>
-
-          <a class="bm-contact-link" href="mailto:${emailAddress}">
-            ${icons.email}
-            <span>Email</span>
-          </a>
-        </span>
-      `;
-
-      contactDetails.dataset.contactLinksAdded = "true";
-    }
-  }
+  /* SHARED HEADER AND FOOTER BRANDING */
 
   function installBranding() {
     const header = document.querySelector(".header");
@@ -376,7 +290,11 @@
       footer.classList.add("footer");
 
       footer.innerHTML = `
-        <a href="/" class="footer-logo" aria-label="Bull Moose Climate Systems home">
+        <a
+          href="/"
+          class="footer-logo"
+          aria-label="Bull Moose Climate Systems home"
+        >
           <img
             src="${footerLogoPath}"
             alt="Bull Moose Climate Systems"
@@ -397,7 +315,11 @@
             <span>${phoneDisplay}</span>
           </a>
 
-          <a href="${whatsappUrl}" target="_blank" rel="noopener">
+          <a
+            href="${whatsappUrl}"
+            target="_blank"
+            rel="noopener"
+          >
             ${whatsappIcon}
             <span>WhatsApp</span>
           </a>
@@ -408,10 +330,12 @@
           </a>
         </div>
 
-        <a class="footer-spanish-link"
-           href="/espanol"
-           lang="es"
-           hreflang="es">
+        <a
+          class="footer-spanish-link"
+          href="/espanol"
+          lang="es"
+          hreflang="es"
+        >
           <span>¿Habla español?</span>
           <strong>Servicios en español</strong>
           <span aria-hidden="true">→</span>
@@ -423,6 +347,8 @@
       `;
     }
   }
+
+  /* RESPONSIVE MAIN NAVIGATION */
 
   function installNavigation() {
     const header = document.querySelector(".header");
@@ -436,7 +362,15 @@
     nav.classList.add("bm-main-nav");
     nav.dataset.navigationReady = "true";
 
-    if (!nav.id) nav.id = "bm-main-navigation";
+    if (!nav.id) {
+      nav.id = "bm-main-navigation";
+    }
+
+    nav.querySelectorAll("a[href]").forEach(link => {
+      if (isCurrentPage(link.href)) {
+        link.setAttribute("aria-current", "page");
+      }
+    });
 
     function closeDropdowns() {
       nav.querySelectorAll(".bm-dropdown").forEach(item => {
@@ -445,7 +379,10 @@
 
       nav.querySelectorAll(".bm-submenu-toggle").forEach(button => {
         button.setAttribute("aria-expanded", "false");
-        button.setAttribute("aria-label", "Open Heat Pumps submenu");
+        button.setAttribute(
+          "aria-label",
+          "Open Heat Pumps submenu"
+        );
       });
     }
 
@@ -453,10 +390,16 @@
       nav.classList.toggle("open", open);
 
       if (menuButton) {
-        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute(
+          "aria-expanded",
+          String(open)
+        );
+
         menuButton.setAttribute(
           "aria-label",
-          open ? "Close navigation menu" : "Open navigation menu"
+          open
+            ? "Close navigation menu"
+            : "Open navigation menu"
         );
       }
 
@@ -470,6 +413,7 @@
       menuButton.addEventListener("click", event => {
         event.preventDefault();
         event.stopImmediatePropagation();
+
         setMenu(!nav.classList.contains("open"));
       }, true);
     }
@@ -481,6 +425,7 @@
       if (!dropdown) return;
 
       dropdown.id = `bm-submenu-${index}`;
+
       button.setAttribute("aria-controls", dropdown.id);
 
       button.addEventListener("click", event => {
@@ -493,10 +438,16 @@
 
         dropdown.hidden = !opening;
 
-        button.setAttribute("aria-expanded", String(opening));
+        button.setAttribute(
+          "aria-expanded",
+          String(opening)
+        );
+
         button.setAttribute(
           "aria-label",
-          opening ? "Close Heat Pumps submenu" : "Open Heat Pumps submenu"
+          opening
+            ? "Close Heat Pumps submenu"
+            : "Open Heat Pumps submenu"
         );
       });
     });
@@ -542,28 +493,21 @@
     });
   }
 
+  /* INITIALIZATION */
+
   function initialize() {
-    installContactStyles();
     installBranding();
     installNavigation();
     installCardLinks();
     addContactIcons();
-
-    const contactDetails = document.getElementById("contactDetails");
-
-    if (contactDetails) {
-      const observer = new MutationObserver(addContactIcons);
-
-      observer.observe(contactDetails, {
-        childList: true,
-        characterData: true,
-        subtree: true
-      });
-    }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize);
+    document.addEventListener(
+      "DOMContentLoaded",
+      initialize,
+      { once: true }
+    );
   } else {
     initialize();
   }
