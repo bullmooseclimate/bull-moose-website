@@ -1517,3 +1517,20 @@ html {
   }
 }
 
+/* SERVICE AREA PARAGRAPH READABILITY */
+
+#service-area > p:not(.eyebrow) {
+  margin: 0 auto 18px;
+}
+
+#service-area > p:not(.eyebrow):last-of-type {
+  margin-bottom: 26px;
+}
+
+@media (min-width: 768px) {
+  #service-area > p:not(.eyebrow) {
+    max-width: 680px;
+    line-height: 1.75;
+  }
+}
+
