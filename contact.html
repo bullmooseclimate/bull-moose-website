@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,40 +25,73 @@
 .estimate-area {
   background:#f7f5ef;
   color:#282925;
+  padding:40px 20px 50px;
 }
-.estimate-area .bm-page-intro {
+.estimate-heading {
+  max-width:780px;
+  margin:0 auto 24px;
   text-align:center;
 }
-.estimate-area .bm-page-intro p {
+.estimate-heading h1 {
+  margin:0 0 12px;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(32px,5vw,48px);
+  line-height:1.12;
+  color:#282925;
+}
+.estimate-heading p {
+  margin:0;
   color:#69665f;
+  font-size:15px;
+  line-height:1.6;
 }
 .estimate-form {
   max-width:780px;
-  margin:25px auto 0;
+  margin:0 auto;
   padding:30px;
   display:grid;
-  gap:10px;
+  gap:18px;
   background:#fff;
   border:1px solid #e8e3da;
   border-radius:6px;
-  box-shadow:0 8px 28px rgba(0,0,0,.06);
+  box-shadow:0 8px 28px rgba(0,0,.06);
+  box-sizing:border-box;
 }
-.estimate-form h3 {
+.estimate-form fieldset {
+  min-width:0;
   margin:0;
+  padding:0;
+  border:0;
+  display:grid;
+  gap:14px;
+}
+.estimate-form legend {
+  width:100%;
+  margin:0 0 14px;
+  padding:0;
   font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:30px;
+  font-size:27px;
+  font-weight:600;
   color:#282925;
 }
 .estimate-form .form-intro {
-  margin:0 0 12px;
+  margin:0;
   color:#69665f;
-  font-size:13px;
+  font-size:14px;
+  line-height:1.6;
+}
+.estimate-form .field {
+  min-width:0;
+}
+.estimate-form .field-row {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
 }
 .estimate-form label {
   display:block;
-  margin-top:9px;
   color:#282925;
-  font-size:13px;
+  font-size:14px;
   font-weight:600;
 }
 .estimate-form input,
@@ -65,14 +99,14 @@
 .estimate-form textarea {
   display:block;
   width:100%;
-  min-height:45px;
-  margin-top:5px;
+  min-height:46px;
+  margin-top:6px;
   padding:12px;
   border:1px solid #dedbd3;
   border-radius:4px;
   background:#fff;
   color:#282925;
-  font:14px "DM Sans",sans-serif;
+  font:16px "DM Sans",sans-serif;
   box-sizing:border-box;
 }
 .estimate-form input[hidden] {
@@ -81,18 +115,24 @@
 .estimate-form textarea {
   resize:vertical;
 }
+.estimate-form .optional-fields {
+  padding-top:22px;
+  border-top:1px solid #e8e3da;
+}
 .estimate-form button {
   justify-self:stretch;
   width:100%;
-  margin-top:18px;
+  margin-top:6px;
 }
 .estimate-form button:disabled {
   opacity:.65;
   cursor:wait;
 }
 .estimate-form .form-note {
+  margin:0;
   color:#69665f;
-  font-size:12px;
+  font-size:13px;
+  line-height:1.6;
   text-align:center;
 }
 .estimate-form .form-note.success,
@@ -106,19 +146,34 @@
 .estimate-form .form-note.error {
   color:#a52b25;
 }
+.estimate-contact {
+  max-width:780px;
+  margin:35px auto 0;
+  text-align:center;
+}
+.estimate-contact h2 {
+  margin:0 0 10px;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:28px;
+  color:#282925;
+}
+.estimate-contact p {
+  margin:0 0 18px;
+  color:#69665f;
+  font-size:14px;
+  line-height:1.6;
+}
 .estimate-contact-links {
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
   align-items:center;
   gap:12px;
-  margin:25px auto;
 }
 .estimate-contact-links a {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:9px;
   min-height:46px;
   padding:11px 20px;
   border:1px solid #245b80;
@@ -135,29 +190,21 @@
   background:#eef4f7;
   color:#183f5b;
 }
-.estimate-contact-links a svg,
-.estimate-contact-links a img {
-  display:block;
-  width:20px;
-  height:20px;
-  flex:0 0 20px;
-  object-fit:contain;
-}
-.estimate-contact-links a svg {
-  fill:none;
-  stroke:#245b80;
-  stroke-width:2;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
 .estimate-form :focus-visible,
 .estimate-contact-links a:focus-visible {
   outline:2px solid #245b80;
   outline-offset:3px;
 }
 @media(max-width:600px) {
+  .estimate-area {
+    padding:28px 15px 35px;
+  }
   .estimate-form {
     padding:20px;
+  }
+  .estimate-form .field-row {
+    grid-template-columns:1fr;
+    gap:14px;
   }
   .estimate-contact-links {
     flex-direction:column;
@@ -183,34 +230,11 @@
 
 <main>
 
-<section class="bm-page-hero">
-  <div class="bm-page-hero-content">
-    <p class="eyebrow">Let's make your home more comfortable</p>
-    <h1>Get a Heat Pump Estimate</h1>
-    <p>Tell us a little about your home and what you would like to accomplish. We'll follow up to discuss your project and possible solutions.</p>
-    <a class="cta" href="#estimate-form">Tell Us About Your Project</a>
-  </div>
-</section>
+<section class="estimate-area" id="estimate-form">
 
-<section class="bm-page-content">
-  <div class="bm-page-intro">
-    <h2>Residential Heat Pump Estimates Throughout Maine</h2>
-    <p>Whether you're interested in a new ductless mini-split, a ducted heat pump, a multi-zone installation, a replacement system, or professional cleaning and maintenance, we'd like to hear about it.</p>
-    <p>Based in Turner, Maine, Bull Moose Climate Systems works with homeowners throughout Maine. You don't need to know exactly what equipment you need. The information below helps us understand your home and what you're looking for.</p>
-  </div>
-</section>
-
-<section class="bm-page-content estimate-area" id="estimate-form">
-
-  <div class="bm-page-intro">
-    <h2>Tell Us About Your Project</h2>
-    <p>Complete the questions you can. Fields marked with an asterisk (*) are required. Other fields can be left blank.</p>
-  </div>
-
-  <div class="estimate-contact-links">
-    <a href="tel:+12078978780">Call: 207-897-8780</a>
-    <a href="https://wa.me/12078978780">WhatsApp</a>
-    <a href="mailto:bullmooseclimate@gmail.com">Email Us</a>
+  <div class="estimate-heading">
+    <h1>Request a Heat Pump Estimate</h1>
+    <p>Tell us a little about your project and we'll be in touch. You don't need to know exactly what system you need — we're here to help.</p>
   </div>
 
   <form id="estimateForm" class="estimate-form" action="https://formspree.io/f/xbgyoork" method="POST">
@@ -219,110 +243,169 @@
     <input type="hidden" name="Language" value="English">
     <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
 
-    <h3>Estimate Request</h3>
+    <fieldset>
 
-    <p class="form-intro">Your information will be used to follow up about your project.</p>
+      <legend>Contact Information</legend>
 
-    <label for="customerName">Your Name *</label>
-    <input type="text" id="customerName" name="Name" autocomplete="name" required>
+      <p class="form-intro">
+        Fields marked with an asterisk (*) are required. Please provide at least one way for us to contact you: an email address or a phone number.
+      </p>
 
-    <label for="customerEmail">Email Address *</label>
-    <input type="email" id="customerEmail" name="email" autocomplete="email" required>
+      <div class="field">
+        <label for="customerName">Your Name *</label>
+        <input type="text" id="customerName" name="Name" autocomplete="name" required>
+      </div>
 
-    <label for="customerPhone">Phone Number</label>
-    <input type="tel" id="customerPhone" name="Phone" autocomplete="tel">
+      <div class="field-row">
 
-    <label for="propertyLocation">Project Address or Town *</label>
-    <input type="text" id="propertyLocation" name="Project Address or Town" autocomplete="street-address" required>
+        <div class="field">
+          <label for="customerEmail">Email Address</label>
+          <input type="email" id="customerEmail" name="email" autocomplete="email">
+        </div>
 
-    <label for="projectType">What service are you interested in?</label>
-    <select id="projectType" name="Service">
-      <option value="">Select a service</option>
-      <option>Ductless single-zone heat pump</option>
-      <option>Ductless multi-zone heat pump</option>
-      <option>Ducted heat pump system</option>
-      <option>Heat-pump installation or replacement</option>
-      <option>Professional heat-pump cleaning</option>
-      <option>Maintenance or service consultation</option>
-      <option>Efficiency Maine program questions</option>
-      <option>Not sure yet — I'd like guidance</option>
-      <option>Other</option>
-    </select>
+        <div class="field">
+          <label for="customerPhone">Phone Number</label>
+          <input type="tel" id="customerPhone" name="Phone" autocomplete="tel">
+        </div>
 
-    <label for="propertyType">What type of home is this?</label>
-    <select id="propertyType" name="Property Type">
-      <option value="">Select a property type</option>
-      <option>Single-family home</option>
-      <option>Condominium or apartment</option>
-      <option>Mobile or manufactured home</option>
-      <option>Multi-family property</option>
-      <option>Other</option>
-    </select>
+      </div>
 
-    <label for="homeSize">Approximate home size</label>
-    <select id="homeSize" name="Approximate Home Size">
-      <option value="">Select approximate size</option>
-      <option>Under 1,000 sq. ft.</option>
-      <option>1,000–1,500 sq. ft.</option>
-      <option>1,500–2,000 sq. ft.</option>
-      <option>2,000–2,500 sq. ft.</option>
-      <option>2,500–3,000 sq. ft.</option>
-      <option>Over 3,000 sq. ft.</option>
-      <option>Not sure</option>
-    </select>
+      <div class="field">
+        <label for="propertyLocation">Project Address or Town *</label>
+        <input type="text" id="propertyLocation" name="Project Address or Town" placeholder="Street address or town in Maine" required>
+      </div>
 
-    <label for="rooms">How many rooms or areas need heating or cooling?</label>
-    <select id="rooms" name="Rooms or Areas">
-      <option value="">Select an option</option>
-      <option>One room</option>
-      <option>Two rooms</option>
-      <option>Three rooms</option>
-      <option>Four or more rooms</option>
-      <option>Most or all of the home</option>
-      <option>Not sure</option>
-    </select>
+    </fieldset>
 
-    <label for="existingHeat">What is your current heating system?</label>
-    <select id="existingHeat" name="Existing Heating System">
-      <option value="">Select an option</option>
-      <option>Oil</option>
-      <option>Propane</option>
-      <option>Natural gas</option>
-      <option>Electric baseboard or electric heat</option>
-      <option>Wood or pellet stove</option>
-      <option>Existing heat pump</option>
-      <option>Other</option>
-      <option>Not sure</option>
-    </select>
+    <fieldset class="optional-fields">
 
-    <label for="projectTiming">When are you hoping to do the project?</label>
-    <select id="projectTiming" name="Project Timing">
-      <option value="">Select an option</option>
-      <option>As soon as possible</option>
-      <option>Within the next month</option>
-      <option>Within the next three months</option>
-      <option>Later this year</option>
-      <option>Just researching options</option>
-    </select>
+      <legend>Project Information (Optional)</legend>
 
-    <label for="projectDetails">Tell us more about your home or project</label>
-    <textarea id="projectDetails" name="Project Details" rows="6" placeholder="For example: which rooms you want to heat or cool, your current system, any comfort problems, or questions you have."></textarea>
+      <p class="form-intro">
+        Answer as many or as few questions as you'd like. It's perfectly fine if you're unsure. We'll help determine the best solution for your home.
+      </p>
 
-    <button type="submit" class="cta" id="submitEstimate">Submit Estimate Request</button>
+      <div class="field">
+        <label for="projectType">What service are you interested in?</label>
+        <select id="projectType" name="Service">
+          <option value="">Select a service</option>
+          <option>Ductless single-zone heat pump</option>
+          <option>Ductless multi-zone heat pump</option>
+          <option>Ducted heat pump system</option>
+          <option>Heat pump installation or replacement</option>
+          <option>Professional heat pump cleaning</option>
+          <option>Maintenance or service consultation</option>
+          <option>Efficiency Maine program questions</option>
+          <option>Not sure yet — I'd like guidance</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+
+        <div class="field">
+          <label for="propertyType">What type of home is this?</label>
+          <select id="propertyType" name="Property Type">
+            <option value="">Select a property type</option>
+            <option>Single-family home</option>
+            <option>Condominium or apartment</option>
+            <option>Mobile or manufactured home</option>
+            <option>Multi-family property</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="homeSize">Approximate home size</label>
+          <select id="homeSize" name="Approximate Home Size">
+            <option value="">Select approximate size</option>
+            <option>Under 1,000 sq. ft.</option>
+            <option>1,000–1,500 sq. ft.</option>
+            <option>1,500–2,000 sq. ft.</option>
+            <option>2,000–2,500 sq. ft.</option>
+            <option>2,500–3,000 sq. ft.</option>
+            <option>Over 3,000 sq. ft.</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="field">
+        <label for="rooms">How many rooms or areas need heating or cooling?</label>
+        <select id="rooms" name="Rooms or Areas">
+          <option value="">Select an option</option>
+          <option>One room</option>
+          <option>Two rooms</option>
+          <option>Three rooms</option>
+          <option>Four or more rooms</option>
+          <option>Most or all of the home</option>
+          <option>Not sure</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+
+        <div class="field">
+          <label for="existingHeat">What is your current heating system?</label>
+          <select id="existingHeat" name="Existing Heating System">
+            <option value="">Select an option</option>
+            <option>Oil</option>
+            <option>Propane</option>
+            <option>Natural gas</option>
+            <option>Electric baseboard or electric heat</option>
+            <option>Wood or pellet stove</option>
+            <option>Existing heat pump</option>
+            <option>Other</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="projectTiming">When are you hoping to do the project?</label>
+          <select id="projectTiming" name="Project Timing">
+            <option value="">Select an option</option>
+            <option>As soon as possible</option>
+            <option>Within the next month</option>
+            <option>Within the next three months</option>
+            <option>Later this year</option>
+            <option>Just researching options</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="field">
+        <label for="projectDetails">Tell us more about your home or project</label>
+        <textarea id="projectDetails" name="Project Details" rows="5" placeholder="Tell us anything you'd like us to know about your project, comfort needs, or questions."></textarea>
+      </div>
+
+    </fieldset>
+
+    <button type="submit" class="cta" id="submitEstimate">
+      Submit Estimate Request
+    </button>
 
     <p class="form-note" id="formMessage" role="status" aria-live="polite" aria-atomic="true">
-      Your request will be sent directly to Bull Moose Climate Systems. We'll be in touch to discuss your project.
+      Your information will be used to follow up about your project.
     </p>
 
   </form>
-</section>
 
-<section class="bm-page-content">
-  <div class="bm-page-intro">
-    <h2>Not Sure Which Heat Pump System You Need?</h2>
-    <p>That's okay. You don't need to know the answer before reaching out. We can start by discussing your home's comfort needs and exploring the options.</p>
-    <p><a href="/heat-pumps">Explore heat pump options</a></p>
+  <div class="estimate-contact">
+
+    <h2>Prefer to Contact Us Directly?</h2>
+
+    <p>Bull Moose Climate Systems is based in Turner, Maine, providing residential heat pump installation, replacement and professional cleaning services.</p>
+
+    <div class="estimate-contact-links">
+      <a href="tel:+12078978780">Call: 207-897-8780</a>
+      <a href="https://wa.me/12078978780">WhatsApp</a>
+      <a href="mailto:bullmooseclimate@gmail.com">Email Us</a>
+    </div>
+
   </div>
+
 </section>
 
 </main>
@@ -344,15 +427,62 @@
   const estimateForm = document.getElementById("estimateForm");
   const submitButton = document.getElementById("submitEstimate");
   const formMessage = document.getElementById("formMessage");
+  const customerName = document.getElementById("customerName");
+  const customerEmail = document.getElementById("customerEmail");
+  const customerPhone = document.getElementById("customerPhone");
+  const propertyLocation = document.getElementById("propertyLocation");
 
-  if (!estimateForm || !submitButton || !formMessage) return;
+  if (
+    !estimateForm ||
+    !submitButton ||
+    !formMessage ||
+    !customerName ||
+    !customerEmail ||
+    !customerPhone ||
+    !propertyLocation
+  ) return;
 
   let submitting = false;
+
+  function validateContact() {
+    const hasEmail = customerEmail.value.trim() !== "";
+    const hasPhone = customerPhone.value.trim() !== "";
+
+    customerEmail.setCustomValidity(
+      hasEmail || hasPhone
+        ? ""
+        : "Please provide an email address or phone number."
+    );
+  }
+
+  function validateRequiredText() {
+    customerName.setCustomValidity(
+      customerName.value.trim()
+        ? ""
+        : "Please enter your name."
+    );
+
+    propertyLocation.setCustomValidity(
+      propertyLocation.value.trim()
+        ? ""
+        : "Please enter your project address or town."
+    );
+  }
+
+  customerEmail.addEventListener("input", validateContact);
+  customerPhone.addEventListener("input", validateContact);
+  customerName.addEventListener("input", validateRequiredText);
+  propertyLocation.addEventListener("input", validateRequiredText);
 
   estimateForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     if (submitting) return;
+
+    validateContact();
+    validateRequiredText();
+
+    if (!estimateForm.reportValidity()) return;
 
     submitting = true;
     submitButton.disabled = true;
@@ -365,9 +495,15 @@
     const timeout = setTimeout(() => controller.abort(), 30000);
 
     try {
+      const formData = new FormData(estimateForm);
+
+      if (!customerEmail.value.trim()) {
+        formData.delete("email");
+      }
+
       const response = await fetch(estimateForm.action, {
         method: "POST",
-        body: new FormData(estimateForm),
+        body: formData,
         headers: {
           "Accept": "application/json"
         },
@@ -379,6 +515,10 @@
       }
 
       estimateForm.reset();
+
+      customerEmail.setCustomValidity("");
+      customerName.setCustomValidity("");
+      propertyLocation.setCustomValidity("");
 
       formMessage.className = "form-note success";
       formMessage.textContent = "Thank you! Your estimate request has been submitted successfully. We'll be in touch to discuss your project.";
