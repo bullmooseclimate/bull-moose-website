@@ -1500,3 +1500,20 @@ html {
   }
 }
 
+/* CENTER FINAL HOMEPAGE SERVICE CARD */
+
+@media (min-width: 901px) {
+  .home-service-grid > .home-service-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 900px) {
+  .home-service-grid > .home-service-card:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    width: calc((100% - var(--home-grid-gap, 20px)) / 2);
+    justify-self: center;
+    box-sizing: border-box;
+  }
+}
+
