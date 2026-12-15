@@ -52,6 +52,9 @@
   }
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="/assets/samsung-living-room.webp" fetchpriority="high">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/navigation.css">
 
@@ -69,6 +72,7 @@
     .home-services .heading p:last-child {
       margin: 0 auto;
       max-width: 620px;
+      color: #59564f;
     }
 
     .home-service-grid {
@@ -93,6 +97,12 @@
       width: 100%;
       height: 190px;
       object-fit: cover;
+    }
+
+    .home-service-card:last-child img {
+      object-fit: contain;
+      height: 240px;
+      background: #fff;
     }
 
     .home-service-copy {
@@ -215,7 +225,7 @@
 
 <header class="header">
   <a href="/" class="logo" aria-label="Bull Moose Climate Systems home">
-    <img src="/assets/logo.jpg" alt="Bull Moose Climate Systems">
+    <img src="/assets/logo-optimized.webp" width="832" height="900" alt="Bull Moose Climate Systems">
   </a>
 
   <button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false">
@@ -230,23 +240,31 @@
 <main>
 
   <section class="hero" id="hero" aria-label="Featured topics">
-    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-bg" id="heroBg" style="background-image: url('/assets/samsung-living-room.webp')"></div>
     <div class="hero-overlay"></div>
 
-<a class="hero-estimate-button" href="/contact">
+    <a class="hero-estimate-button" href="/contact">
       Request an Estimate
     </a>
 
     <div class="hero-copy">
-      <p class="eyebrow" id="slideEyebrow"></p>
-      <h1 id="slideTitle">Comfort starts at home.</h1>
-      <p id="slideDescription"></p>
+      <p class="eyebrow" id="slideEyebrow">Efficient home comfort</p>
+      <h1 id="slideTitle">Comfort for every season.</h1>
+      <p id="slideDescription">Learn how modern heat pumps can provide efficient heating and cooling for Maine homes.</p>
 
       <a class="button light" id="slideLink" href="/heat-pumps">
-        Explore solutions
+        Explore heat pumps
       </a>
     </div>
   </section>
+
+  <nav id="slideTopicButtons" class="topic-nav" aria-label="Slideshow topics" style="--topic-count: 5">
+    <button type="button" class="topic-button active" aria-pressed="true" disabled>Heat Pumps</button>
+    <button type="button" class="topic-button" aria-pressed="false" disabled>Ducted &amp; Ductless</button>
+    <button type="button" class="topic-button" aria-pressed="false" disabled>Installations</button>
+    <button type="button" class="topic-button" aria-pressed="false" disabled>Efficiency Maine</button>
+    <button type="button" class="topic-button" aria-pressed="false" disabled>Maintenance</button>
+  </nav>
 
   <section class="home-services" id="home-services">
 
@@ -260,7 +278,7 @@
 
       <article class="home-service-card">
         <img
-          src="/assets/samsung-living-room.webp"
+          src="/assets/samsung-living-room.webp" width="1536" height="1152"
           alt="Comfortable living room with a wall-mounted heat pump"
           loading="lazy"
         >
@@ -272,7 +290,7 @@
 
           <div class="home-service-actions">
             <a class="home-service-learn" href="/ductless-systems">
-              Learn More
+              Explore Ductless Systems
             </a>
           </div>
         </div>
@@ -280,7 +298,7 @@
 
       <article class="home-service-card">
         <img
-          src="/assets/photo-1600566753086-00f18fb6b3ea.jpeg"
+          src="/assets/home-interior-bright.webp" width="1600" height="1067"
           alt="Bright, comfortable home interior"
           loading="lazy"
         >
@@ -292,7 +310,7 @@
 
           <div class="home-service-actions">
             <a class="home-service-learn" href="/ducted-systems">
-              Learn More
+              Explore Ducted Systems
             </a>
           </div>
         </div>
@@ -300,7 +318,7 @@
 
       <article class="home-service-card">
         <img
-          src="/assets/photo-1600607687920-4e2a09cf159d.jpeg"
+          src="/assets/home-interior-welcoming.webp" width="1600" height="1067"
           alt="Welcoming home interior"
           loading="lazy"
         >
@@ -312,7 +330,7 @@
 
           <div class="home-service-actions">
             <a class="home-service-learn" href="/multi-zone-systems">
-              Learn More
+              Explore Multi-Zone Systems
             </a>
           </div>
         </div>
@@ -320,7 +338,7 @@
 
       <article class="home-service-card">
         <img
-          src="/assets/photo-1600607687939-ce8a6c25118c.jpeg"
+          src="/assets/home-interior-comfortable.webp" width="1600" height="1088"
           alt="Comfortable home interior"
           loading="lazy"
         >
@@ -332,7 +350,7 @@
 
           <div class="home-service-actions">
             <a class="home-service-learn" href="/installation">
-              Learn More
+              Installation Services
             </a>
           </div>
         </div>
@@ -340,7 +358,7 @@
 
       <article class="home-service-card">
         <img
-          src="/assets/heat-pump-cleaning.webp"
+          src="/assets/heat-pump-cleaning-optimized.webp" width="1200" height="560"
           alt="Foam cleaning of a heat-pump indoor coil"
           loading="lazy"
         >
@@ -352,7 +370,7 @@
 
           <div class="home-service-actions">
             <a class="home-service-learn" href="/cleaning-maintenance">
-              Learn More
+              Cleaning &amp; Maintenance
             </a>
           </div>
         </div>
@@ -360,7 +378,7 @@
 
       <article class="home-service-card">
         <img
-          src="/assets/photo-1600607687939-ce8a6c25118c.jpeg"
+          src="/assets/home-interior-comfortable.webp" width="1600" height="1088"
           alt="Comfortable home interior"
           loading="lazy"
         >
@@ -372,7 +390,7 @@
 
           <div class="home-service-actions">
             <a class="home-service-learn" href="/efficiency-maine">
-              Learn More
+              Efficiency Maine Rebates
             </a>
           </div>
         </div>
@@ -380,8 +398,9 @@
 
       <article class="home-service-card">
         <img
-          src="/assets/logo.jpg"
+          src="/assets/logo-optimized.webp" width="832" height="900"
           alt="Bull Moose Climate Systems company logo"
+          loading="lazy"
         >
 
         <div class="home-service-copy">
@@ -391,7 +410,7 @@
 
           <div class="home-service-actions">
             <a class="home-service-learn" href="/about">
-              Learn More
+              About Bull Moose
             </a>
           </div>
         </div>
@@ -405,7 +424,7 @@
 
     <h2>Serving Homeowners Throughout Maine</h2>
 
-        <p>
+    <p>
       Based in Turner, Maine, Bull Moose Climate Systems provides
       professional residential heat-pump installation, replacement,
       cleaning, and maintenance to homeowners in communities across
