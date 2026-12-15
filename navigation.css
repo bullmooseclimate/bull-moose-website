@@ -1308,3 +1308,74 @@ footer.footer .footer-copyright {
     border-bottom: 0;
   }
 }
+/* SHARED CONTACT ICONS AND CLICKABLE CARDS */
+
+.bm-whatsapp-icon {
+  display: inline-block !important;
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  max-width: 23px !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  vertical-align: middle !important;
+  flex: 0 0 23px !important;
+}
+
+.bm-contact-inline a,
+.footer-contact-icons a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bm-contact-inline svg,
+.footer-contact-icons svg {
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  flex: 0 0 23px;
+}
+
+.bm-contact-inline img,
+.footer-contact-icons img {
+  vertical-align: middle;
+}
+
+.bm-card-image-link {
+  display: block;
+  cursor: pointer;
+}
+
+.bm-card-image-link img {
+  cursor: pointer;
+}
+
+.bm-card-title-link {
+  display: inline !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 26px !important;
+  font-weight: 600 !important;
+  line-height: 1.05 !important;
+  letter-spacing: normal !important;
+  color: #282925 !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  cursor: pointer;
+}
+
+.bm-card-title-link:hover {
+  color: #282925 !important;
+  text-decoration: none !important;
+}
+
+.bm-card-image-link:focus-visible,
+.bm-card-title-link:focus-visible {
+  outline: 3px solid #286b9b;
+  outline-offset: 3px;
+}
