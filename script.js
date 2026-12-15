@@ -103,7 +103,7 @@ function updateTopicButtons() {
 
 /* DISPLAY SLIDES */
 
-async function showSlide(index, resetTimer = true) {
+async function showSlide(index, resetTimer = true, initial = false) {
   const slides = getSlides();
 
   if (!slides.length) return;
@@ -147,11 +147,11 @@ async function showSlide(index, resetTimer = true) {
       : "none";
   }
 
-  if (heroCopy) {
+  if (heroCopy && !initial) {
     heroCopy.classList.add("slide-copy-changing");
   }
 
-  setTimeout(() => {
+  const updateCopy = () => {
     if (token !== slideChangeToken) return;
 
     const eyebrow = $("slideEyebrow");
@@ -185,7 +185,10 @@ async function showSlide(index, resetTimer = true) {
     if (heroCopy) {
       heroCopy.classList.remove("slide-copy-changing");
     }
-  }, 250);
+  };
+
+  if (initial) updateCopy();
+  else setTimeout(updateCopy, 250);
 }
 
 /* AUTOMATIC SLIDESHOW ROTATION */
@@ -344,7 +347,7 @@ async function init() {
 
   createTopicButtons();
 
-  await showSlide(0, false);
+  await showSlide(0, false, true);
 
   bindSlideshowGestures();
   startSlideshow();
