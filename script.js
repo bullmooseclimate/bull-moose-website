@@ -1,3 +1,4 @@
+
 let data = {};
 let current = 0;
 let timer = null;
@@ -79,7 +80,7 @@ function createTopicButtons() {
   nav.querySelectorAll('.topic-button').forEach(button => {
     button.addEventListener('click', () => {
       showSlide(Number(button.dataset.slide), false);
-startSlideshow(10000);
+      startSlideshow(10000);
     });
   });
 
@@ -109,9 +110,9 @@ async function init() {
     }
 
     data = await response.json();
-
   } catch (error) {
     console.error('Could not load website content:', error);
+
     data = {
       categories: [],
       slides: [],
@@ -205,7 +206,7 @@ async function showSlide(index, resetTimer = true) {
         slide.buttonText || 'Learn more';
 
       $('slideLink').href =
-        slide.link || '/heat-pumps.html';
+        slide.link || '/heat-pumps';
 
       $('slideLink').style.display =
         slide.buttonText || slide.link ? 'inline-block' : 'none';
@@ -223,7 +224,6 @@ function stopSlideshow() {
     timer = null;
   }
 }
-
 
 function startSlideshow(initialDelay = null) {
   stopSlideshow();
@@ -268,7 +268,6 @@ function bindSlideshowGestures() {
 
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
       showSlide(current + (dx < 0 ? 1 : -1));
-
     } else if (
       Math.abs(dx) < 12 &&
       Math.abs(dy) < 12 &&
@@ -324,7 +323,6 @@ function bindContactForm() {
 
         form.reset();
         return;
-
       } catch (error) {
         if ($('formNote')) {
           $('formNote').textContent =
