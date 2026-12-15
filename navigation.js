@@ -1,9 +1,8 @@
-
 (() => {
   "use strict";
 
-  const logoPath = "/assets/bmcs%20tran.png";
-  const footerLogoPath = "/assets/logo-white.png";
+  const logoPath = "/assets/moose-transparent.webp";
+  const footerLogoPath = "/assets/logo-white-optimized.webp";
 
   const phoneNumber = "+12078978780";
   const phoneDisplay = "207-897-8780";
@@ -274,6 +273,8 @@
       brand.innerHTML = `
         <img
           src="${logoPath}"
+          width="896"
+          height="588"
           alt="Bull Moose Climate Systems original logo"
         >
 
@@ -297,6 +298,10 @@
         >
           <img
             src="${footerLogoPath}"
+            width="900"
+            height="595"
+            loading="lazy"
+            decoding="async"
             alt="Bull Moose Climate Systems"
           >
         </a>
