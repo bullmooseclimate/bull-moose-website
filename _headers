@@ -1,10 +1,9 @@
-
 /*
   Cache-Control: no-cache, must-revalidate
 
 /assets/*
   ! Cache-Control
-  Cache-Control: public, max-age=86400, must-revalidate
+  Cache-Control: public, max-age=604800
 
 /admin/*
   ! Cache-Control
