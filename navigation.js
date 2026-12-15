@@ -1,3 +1,4 @@
+
 (() => {
   const logoPath = "/assets/bmcs%20tran.png";
   const footerLogoPath = "/assets/logo-white.png";
@@ -35,52 +36,52 @@
 
     <div class="bm-nav-group">
       <div class="bm-nav-line">
-        <a href="/heat-pumps.html">Heat Pumps</a>
+        <a href="/heat-pumps">Heat Pumps</a>
         <button class="bm-submenu-toggle" type="button"
           aria-label="Open Heat Pumps submenu"
           aria-expanded="false">⌄</button>
       </div>
 
       <div class="bm-dropdown" hidden>
-        <a href="/heat-pumps.html">Heat Pump Overview</a>
-        <a href="/ductless-systems.html">Ductless Systems</a>
-        <a href="/ducted-systems.html">Ducted Systems</a>
-        <a href="/multi-zone-systems.html">Multi-Zone Systems</a>
+        <a href="/heat-pumps">Heat Pump Overview</a>
+        <a href="/ductless-systems">Ductless Systems</a>
+        <a href="/ducted-systems">Ducted Systems</a>
+        <a href="/multi-zone-systems">Multi-Zone Systems</a>
       </div>
     </div>
 
-    <a href="/installation.html">Installation</a>
-    <a href="/cleaning-maintenance.html">Cleaning &amp; Maintenance</a>
-    <a href="/efficiency-maine.html">Efficiency Maine</a>
-    <a href="/about.html">About</a>
-    <a href="/espanol.html">Español</a>
-    <a class="cta" href="/contact.html">Get an Estimate</a>
+    <a href="/installation">Installation</a>
+    <a href="/cleaning-maintenance">Cleaning &amp; Maintenance</a>
+    <a href="/efficiency-maine">Efficiency Maine</a>
+    <a href="/about">About</a>
+    <a href="/espanol" lang="es" hreflang="es">Español</a>
+    <a class="cta" href="/contact">Get an Estimate</a>
   `;
 
   const cardDestinations = {
-    "ductless heat pumps": "/ductless-systems.html",
-    "ductless systems": "/ductless-systems.html",
-    "single-zone systems": "/ductless-systems.html",
-    "wall-mounted units": "/ductless-systems.html",
+    "ductless heat pumps": "/ductless-systems",
+    "ductless systems": "/ductless-systems",
+    "single-zone systems": "/ductless-systems",
+    "wall-mounted units": "/ductless-systems",
 
-    "ducted heat pumps": "/ducted-systems.html",
-    "ducted systems": "/ducted-systems.html",
-    "indoor air handler": "/ducted-systems.html",
-    "outdoor equipment": "/ducted-systems.html",
+    "ducted heat pumps": "/ducted-systems",
+    "ducted systems": "/ducted-systems",
+    "indoor air handler": "/ducted-systems",
+    "outdoor equipment": "/ducted-systems",
 
-    "multi-zone systems": "/multi-zone-systems.html",
-    "multi zone systems": "/multi-zone-systems.html",
-    "multi-zone equipment": "/multi-zone-systems.html",
+    "multi-zone systems": "/multi-zone-systems",
+    "multi zone systems": "/multi-zone-systems",
+    "multi-zone equipment": "/multi-zone-systems",
 
-    "professional installation": "/installation.html",
-    "installation": "/installation.html",
+    "professional installation": "/installation",
+    "installation": "/installation",
 
-    "cleaning & maintenance": "/cleaning-maintenance.html",
-    "cleaning and maintenance": "/cleaning-maintenance.html",
-    "maintenance and care": "/cleaning-maintenance.html",
+    "cleaning & maintenance": "/cleaning-maintenance",
+    "cleaning and maintenance": "/cleaning-maintenance",
+    "maintenance and care": "/cleaning-maintenance",
 
-    "efficiency maine": "/efficiency-maine.html",
-    "about bull moose": "/about.html"
+    "efficiency maine": "/efficiency-maine",
+    "about bull moose": "/about"
   };
 
   function isWhatsApp(link) {
@@ -187,9 +188,15 @@
       .trim();
   }
 
+  function normalizePath(path) {
+    return path
+      .replace(/\/+$/, "")
+      .replace(/\.html$/i, "")
+      .replace(/^\/index$/, "") || "/";
+  }
+
   function getCardDestination(card) {
-    const currentPage =
-      window.location.pathname.replace(/\/$/, "") || "/";
+    const currentPage = normalizePath(window.location.pathname);
 
     const actionLink = card.querySelector(
       ".home-service-learn, .bm-page-link, .bm-action, .bm-page-card a[href], a[href]"
@@ -203,7 +210,10 @@
 
         const target = new URL(href, window.location.href);
 
-        if (target.pathname.replace(/\/$/, "") === currentPage) {
+        if (
+          target.origin === window.location.origin &&
+          normalizePath(target.pathname) === currentPage
+        ) {
           return null;
         }
 
@@ -222,7 +232,10 @@
 
     const target = new URL(destination, window.location.href);
 
-    if (target.pathname.replace(/\/$/, "") === currentPage) {
+    if (
+      target.origin === window.location.origin &&
+      normalizePath(target.pathname) === currentPage
+    ) {
       return null;
     }
 
@@ -395,7 +408,10 @@
           </a>
         </div>
 
-        <a class="footer-spanish-link" href="/espanol.html">
+        <a class="footer-spanish-link"
+           href="/espanol"
+           lang="es"
+           hreflang="es">
           <span>¿Habla español?</span>
           <strong>Servicios en español</strong>
           <span aria-hidden="true">→</span>
