@@ -1592,27 +1592,20 @@ html {
 #spanish-language > p:not(.eyebrow):last-of-type {
   margin-bottom: 20px;
 }
+/* About card: crop only the blank margins of the original logo image. */
 #home-services .home-service-card:last-child > img {
-  height: clamp(300px, 42vw, 350px) !important;
-  width: 100% !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  transform: scale(1.18) translateY(8px);
-  transform-origin: center center;
-  clip-path: inset(0);
-}
-#home-services .home-service-card:last-child {
-  overflow: hidden;
+  display: block;
+  width: 85% !important;
+  height: auto !important;
+  aspect-ratio: 832 / 790;
+  object-fit: cover !important;
+  object-position: center 25% !important;
+  margin: 12px auto 0;
+  transform: none;
+  clip-path: none;
 }
 #home-services .home-service-card:last-child .home-service-copy {
-  position: relative;
-  background: #fff;
-  padding-top: 10px;
-}
-@media (min-width: 561px) {
-  #home-services .home-service-card:last-child > img {
-    height: 280px !important;
-  }
+  padding-top: 16px;
 }
 
 /* CONSISTENT HOMEPAGE CALL-TO-ACTION RHYTHM */
