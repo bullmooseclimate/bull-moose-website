@@ -56,7 +56,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="/assets/samsung-living-room.webp" fetchpriority="high">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/navigation.css">
+  <link rel="stylesheet" href="/navigation.css?v=20261216">
 
   <style>
     .home-services {
@@ -103,6 +103,15 @@
       object-fit: contain;
       height: 240px;
       background: #fff;
+    }
+
+    #home-services .home-service-card:last-child > img[src="/assets/about-card-logo.webp"] {
+      width: 76% !important;
+      height: auto !important;
+      aspect-ratio: 780 / 661;
+      object-fit: contain !important;
+      object-position: center !important;
+      margin: 24px auto 16px;
     }
 
     .home-service-copy {
@@ -398,7 +407,7 @@
 
       <article class="home-service-card">
         <img
-          src="/assets/logo-optimized.webp" width="832" height="900"
+          src="/assets/about-card-logo.webp" width="780" height="661"
           alt="Bull Moose Climate Systems company logo"
           loading="lazy"
         >
