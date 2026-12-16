@@ -1593,17 +1593,25 @@ html {
   margin-bottom: 20px;
 }
 #home-services .home-service-card:last-child > img {
-  height: 280px !important;
+  height: clamp(300px, 42vw, 350px) !important;
+  width: 100% !important;
   object-fit: contain !important;
-  transform: scale(1.06);
-  transform-origin: center bottom;
+  object-position: center !important;
+  transform: scale(1.18) translateY(8px);
+  transform-origin: center center;
+  clip-path: inset(0);
+}
+#home-services .home-service-card:last-child {
+  overflow: hidden;
 }
 #home-services .home-service-card:last-child .home-service-copy {
+  position: relative;
+  background: #fff;
   padding-top: 10px;
 }
-@media (max-width: 560px) {
+@media (min-width: 561px) {
   #home-services .home-service-card:last-child > img {
-    height: 270px !important;
+    height: 280px !important;
   }
 }
 
