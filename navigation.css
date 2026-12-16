@@ -1203,4 +1203,380 @@ footer.footer .footer-copyright {
 
 
   #service-area > p:not(.eyebrow) {
-    
+    max-width: 880px;
+    margin: 0 auto 22px;
+    line-height: 1.7;
+  }
+}
+
+/* RESPONSIVE HEADER BREAKPOINT CORRECTION */
+
+@media (min-width: 1101px) and (max-width: 1299px),
+       (min-width: 1101px) and (hover: none),
+       (min-width: 1101px) and (pointer: coarse) {
+
+  .header {
+    position: relative;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+  }
+
+  .header .menu {
+    display: block !important;
+    flex-shrink: 0;
+    margin-left: auto;
+    position: relative;
+    z-index: 302;
+  }
+
+  .header nav.bm-main-nav {
+    display: none !important;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: auto !important;
+    right: 10px !important;
+    width: 280px !important;
+    max-width: calc(100vw - 20px);
+    margin: 0 !important;
+    padding: 10px 14px;
+    transform: none;
+    background: #fff;
+    border: 1px solid #e8e3da;
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .18);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start !important;
+    gap: 0;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    z-index: 301;
+  }
+
+  .header nav.bm-main-nav.open {
+    display: flex !important;
+  }
+
+  .header nav.bm-main-nav > a,
+  .header nav.bm-main-nav .bm-nav-line {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    padding: 12px 8px;
+    text-align: left !important;
+    border-bottom: 1px solid #eee;
+    box-sizing: border-box;
+    white-space: normal;
+  }
+
+  .header nav.bm-main-nav > a,
+  .header nav.bm-main-nav .bm-nav-line > a {
+    font-size: 14px;
+  }
+
+  .header nav.bm-main-nav .bm-nav-line > a {
+    flex: 1;
+  }
+
+  .header nav.bm-main-nav .bm-nav-group {
+    width: 100%;
+  }
+
+  .header nav.bm-main-nav .bm-dropdown {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 0 8px 12px;
+    border: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+  }
+
+  .header nav.bm-main-nav .bm-dropdown a {
+    display: block;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .header nav.bm-main-nav > a.cta {
+    position: static;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 12px;
+    font-size: 15px;
+    border-bottom: 0;
+  }
+}
+/* SHARED CONTACT ICONS AND CLICKABLE CARDS */
+
+.bm-whatsapp-icon {
+  display: inline-block !important;
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  max-width: 23px !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  vertical-align: middle !important;
+  flex: 0 0 23px !important;
+}
+
+.bm-contact-inline a,
+.footer-contact-icons a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bm-contact-inline svg,
+.footer-contact-icons svg {
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  flex: 0 0 23px;
+}
+
+.bm-contact-inline img,
+.footer-contact-icons img {
+  vertical-align: middle;
+}
+
+.bm-card-image-link {
+  display: block;
+  cursor: pointer;
+}
+
+.bm-card-image-link img {
+  cursor: pointer;
+}
+
+.bm-card-title-link {
+  display: inline !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 26px !important;
+  font-weight: 600 !important;
+  line-height: 1.05 !important;
+  letter-spacing: normal !important;
+  color: #282925 !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  cursor: pointer;
+}
+
+.bm-card-title-link:hover {
+  color: #282925 !important;
+  text-decoration: none !important;
+}
+
+.bm-card-image-link:focus-visible,
+.bm-card-title-link:focus-visible {
+  outline: 3px solid #286b9b;
+  outline-offset: 3px;
+}
+
+/* RESPONSIVE TYPOGRAPHY AND SPACING */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+#home-services .home-service-copy p {
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.6;
+}
+
+#home-services .home-service-actions a {
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.4;
+}
+
+#home-services .home-service-copy h3,
+#home-services .bm-card-title-link {
+  font-size: clamp(25px, 2.3vw, 32px) !important;
+  line-height: 1.12 !important;
+}
+
+#home-services .heading p:last-child,
+#service-area > p:not(.eyebrow),
+#spanish-language > p:not(.eyebrow) {
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.65;
+}
+
+#service-area > p:not(.eyebrow),
+#spanish-language > p:not(.eyebrow) {
+  max-width: 880px;
+  margin: 0 auto 22px;
+}
+
+#home-services.home-services {
+  padding-bottom: 30px;
+}
+
+#service-area {
+  padding-top: 30px;
+  padding-bottom: 48px;
+}
+
+#contact.home-estimate-band p {
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.6;
+}
+
+/* COMPACT LANDSCAPE NAVIGATION */
+
+@media (orientation: landscape) and (max-height: 550px) {
+
+  .header nav.bm-main-nav {
+    top: 100%;
+    left: auto !important;
+    right: 10px !important;
+    width: 300px !important;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    margin: 0 !important;
+    padding: 6px 10px;
+    flex-wrap: nowrap;
+    justify-content: flex-start !important;
+    align-items: stretch;
+    gap: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    border: 1px solid #e8e3da;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+
+  .header nav.bm-main-nav > a,
+  .header nav.bm-main-nav .bm-nav-group {
+    flex-shrink: 0;
+  }
+
+  .header nav.bm-main-nav > a,
+  .header nav.bm-main-nav .bm-nav-line {
+    min-height: 38px;
+    padding: 8px 10px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .header nav.bm-main-nav .bm-nav-line > a {
+    font-size: 13px;
+  }
+
+  .header nav.bm-main-nav .bm-submenu-toggle {
+    padding: 5px 10px;
+  }
+
+  .header nav.bm-main-nav .bm-dropdown {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    padding: 0 0 5px 10px;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .header nav.bm-main-nav .bm-dropdown a {
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .header nav.bm-main-nav > a.cta {
+    position: static;
+    justify-content: center;
+    margin-top: 6px;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+}
+
+/* CENTER FINAL HOMEPAGE SERVICE CARD */
+
+@media (min-width: 901px) {
+  .home-service-grid > .home-service-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 900px) {
+  .home-service-grid > .home-service-card:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    width: calc((100% - var(--home-grid-gap, 20px)) / 2);
+    justify-self: center;
+    box-sizing: border-box;
+  }
+}
+
+/* SERVICE AREA PARAGRAPH READABILITY */
+
+#service-area > p:not(.eyebrow) {
+  margin: 0 auto 18px;
+}
+
+#service-area > p:not(.eyebrow):last-of-type {
+  margin-bottom: 26px;
+}
+
+@media (min-width: 768px) {
+  #service-area > p:not(.eyebrow) {
+    max-width: 680px;
+    line-height: 1.75;
+  }
+}
+
+
+/* RESERVE HEADER HEIGHT BEFORE SHARED BRANDING IS INSTALLED */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .header { min-height: 127px; }
+}
+@media (min-width: 1101px) {
+  .header { min-height: 179px; }
+}
+@media (min-width: 1450px) {
+  .header { min-height: 194px; }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .header { min-height: 88px; }
+}
+
+/* FINAL RESPONSIVE SPACING */
+#service-area > p:not(.eyebrow),
+#spanish-language > p:not(.eyebrow) {
+  max-width: 680px;
+  margin: 0 auto 18px;
+  line-height: 1.7;
+}
+#service-area > p:not(.eyebrow):last-of-type,
+#spanish-language > p:not(.eyebrow):last-of-type {
+  margin-bottom: 28px;
+}
+#service-area > .button,
+#spanish-language > .button {
+  display: inline-block;
+  margin-top: 0;
+}
+#contact.home-estimate-band > p:not(.eyebrow) {
+  margin-bottom: 24px;
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .header nav.bm-main-nav {
+    position: absolute;
+    right: 10px !important;
+    left: auto !important;
+    width: min(300px, calc(100vw - 20px)) !important;
+    max-height: max(90px, calc(100dvh - 100px));
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .header nav.bm-main-nav > * { flex-shrink: 0; }
+}
