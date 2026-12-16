@@ -1580,3 +1580,29 @@ html {
   }
   .header nav.bm-main-nav > * { flex-shrink: 0; }
 }
+
+/* FINAL HOMEPAGE PROPORTIONS */
+#service-area > p:not(.eyebrow) {
+  max-width: 56ch;
+  line-height: 1.6;
+  margin: 0 auto 14px;
+  text-wrap: pretty;
+}
+#service-area > p:not(.eyebrow):last-of-type,
+#spanish-language > p:not(.eyebrow):last-of-type {
+  margin-bottom: 20px;
+}
+#home-services .home-service-card:last-child > img {
+  height: 280px !important;
+  object-fit: contain !important;
+  transform: scale(1.06);
+  transform-origin: center bottom;
+}
+#home-services .home-service-card:last-child .home-service-copy {
+  padding-top: 10px;
+}
+@media (max-width: 560px) {
+  #home-services .home-service-card:last-child > img {
+    height: 270px !important;
+  }
+}
