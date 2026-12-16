@@ -1606,3 +1606,25 @@ html {
     height: 270px !important;
   }
 }
+
+/* CONSISTENT HOMEPAGE CALL-TO-ACTION RHYTHM */
+#service-area,
+#contact.home-estimate-band,
+#spanish-language {
+  --bm-cta-space: clamp(24px, 3vw, 36px);
+  padding-bottom: var(--bm-cta-space) !important;
+}
+#service-area > p:not(.eyebrow):last-of-type,
+#contact.home-estimate-band > p:not(.eyebrow):last-of-type,
+#spanish-language > p:not(.eyebrow):last-of-type {
+  margin-bottom: var(--bm-cta-space) !important;
+}
+#service-area > a.button,
+#contact.home-estimate-band > a.button,
+#spanish-language > a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: top;
+  margin: 0 auto !important;
+}
