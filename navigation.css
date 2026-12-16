@@ -1628,3 +1628,20 @@ html {
   vertical-align: top;
   margin: 0 auto !important;
 }
+
+/* SHARED INTERIOR PAGE CALL-TO-ACTION RHYTHM */
+.bm-page-content.bm-page-cta {
+  --bm-cta-space: clamp(24px, 3vw, 36px);
+  padding-bottom: var(--bm-cta-space) !important;
+  text-align: center;
+}
+.bm-page-content.bm-page-cta > p:last-of-type {
+  margin-bottom: var(--bm-cta-space) !important;
+}
+.bm-page-content.bm-page-cta > a.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: top;
+  margin: 0 auto !important;
+}
