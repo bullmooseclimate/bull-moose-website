@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  const logoPath = "/assets/moose-transparent.webp";
-  const footerLogoPath = "/assets/logo-white-optimized.webp";
+const logoPath = "/assets/bmcs-8color-header.webp";
+const footerLogoPath = "/assets/bmcs-8color-footer.webp";
 
   const phoneNumber = "+12078978780";
   const phoneDisplay = "207-897-8780";
