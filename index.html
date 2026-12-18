@@ -107,12 +107,16 @@
     }
 
     #home-services .home-service-card:last-child > img[src="/assets/bmcs-8color-about.webp"] {
-      width: 76% !important;
+      display: block !important;
+      width: 65% !important;
+      max-width: 260px !important;
       height: auto !important;
       aspect-ratio: 780 / 661;
       object-fit: contain !important;
       object-position: center !important;
-      margin: 24px auto 16px;
+      align-self: center !important;
+      flex-shrink: 0;
+      margin: 24px auto 12px !important;
     }
 
     .home-service-copy {
