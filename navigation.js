@@ -33,6 +33,12 @@ const footerLogoPath = "/assets/bmcs-8color-footer.webp";
       </svg>`
   };
 
+  const spanish = document.documentElement.lang.startsWith("es");
+  const paymentUrl = "https://bull-moose-climate-systems-llc.myhelcim.com/hosted/?token=1aba4fcc138745a9f43129";
+  const portalUrl = "https://bull-moose-climate-systems-llc.helcim.app/login";
+  const paymentLabel = spanish ? "Hacer un pago" : "Make a Payment";
+  const portalLabel = spanish ? "Portal del cliente" : "Customer Portal";
+
   const menu = `
     <a href="/">Home</a>
 
@@ -313,6 +319,11 @@ const footerLogoPath = "/assets/bmcs-8color-footer.webp";
         <p class="footer-tagline">
           Residential heat-pump solutions in Maine.
         </p>
+
+        <div class="bm-payment-links" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 20px;margin:18px auto;font-size:16px">
+          <a href="${paymentUrl}" style="display:inline-flex;align-items:center;padding:12px 18px;background:#97dbff;color:#09293c;border-radius:8px;font-weight:700">${paymentLabel}</a>
+          <a href="${portalUrl}" style="padding:12px 4px;color:inherit;text-decoration:underline;text-underline-offset:4px">${portalLabel}</a>
+        </div>
 
         <div class="footer-contact-icons">
           <a href="tel:${phoneNumber}">
