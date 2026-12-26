@@ -591,3 +591,10 @@ footer img {
 @media (orientation: landscape) and (max-height: 550px) {
   .header > .logo { height: 76px; width: 117px; }
 }
+
+/* Preserve the full-width photo and the existing touch layout. */
+@media (min-width: 1101px) and (min-height: 551px) and (hover: hover) and (pointer: fine) {
+  #hero { height: clamp(680px, 53vw, 860px); }
+  #heroBg[style*="samsung-living-room.webp"] { background-position: 50% 16%; }
+  #heroBg[style*="home-interior-bright.webp"] { background-position: 50% 32%; }
+}

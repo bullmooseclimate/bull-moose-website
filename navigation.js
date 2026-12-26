@@ -48,7 +48,7 @@ const footerLogoPath = "/assets/bmcs-8color-footer.webp";
         <button
           class="bm-submenu-toggle"
           type="button"
-          aria-label="Open Heat Pumps submenu"
+          aria-label="Heat Pumps"
           aria-expanded="false"
         >⌄</button>
       </div>
@@ -65,6 +65,15 @@ const footerLogoPath = "/assets/bmcs-8color-footer.webp";
     <a href="/cleaning-maintenance">Cleaning &amp; Maintenance</a>
     <a href="/efficiency-maine">Efficiency Maine</a>
     <a href="/about">About</a>
+    <div class="bm-nav-group bm-payments">
+      <button class="bm-submenu-toggle bm-nav-line bm-payment-toggle" type="button" aria-expanded="false">
+        ${spanish ? "Pagos" : "Payments"} <span aria-hidden="true">⌄</span>
+      </button>
+      <div class="bm-dropdown" hidden>
+        <a href="${paymentUrl}">${paymentLabel}</a>
+        <a href="${portalUrl}">${portalLabel}</a>
+      </div>
+    </div>
     <a href="/espanol" lang="es" hreflang="es">Español</a>
     <a class="cta" href="/contact">Get an Estimate</a>
   `;
@@ -320,9 +329,9 @@ const footerLogoPath = "/assets/bmcs-8color-footer.webp";
           Residential heat-pump solutions in Maine.
         </p>
 
-        <div class="bm-payment-links" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 20px;margin:18px auto;font-size:16px">
-          <a href="${paymentUrl}" style="display:inline-flex;align-items:center;padding:12px 18px;background:#97dbff;color:#09293c;border-radius:8px;font-weight:700">${paymentLabel}</a>
-          <a href="${portalUrl}" style="padding:12px 4px;color:inherit;text-decoration:underline;text-underline-offset:4px">${portalLabel}</a>
+        <div class="bm-payment-links">
+          <a href="${paymentUrl}">${paymentLabel}</a>
+          <a href="${portalUrl}">${portalLabel}</a>
         </div>
 
         <div class="footer-contact-icons">
@@ -395,10 +404,6 @@ const footerLogoPath = "/assets/bmcs-8color-footer.webp";
 
       nav.querySelectorAll(".bm-submenu-toggle").forEach(button => {
         button.setAttribute("aria-expanded", "false");
-        button.setAttribute(
-          "aria-label",
-          "Open Heat Pumps submenu"
-        );
       });
     }
 
@@ -458,14 +463,11 @@ const footerLogoPath = "/assets/bmcs-8color-footer.webp";
           "aria-expanded",
           String(opening)
         );
-
-        button.setAttribute(
-          "aria-label",
-          opening
-            ? "Close Heat Pumps submenu"
-            : "Open Heat Pumps submenu"
-        );
       });
+    });
+
+    nav.addEventListener("focusout", event => {
+      if (event.relatedTarget && !nav.contains(event.relatedTarget)) closeDropdowns();
     });
 
     nav.addEventListener("click", event => {
