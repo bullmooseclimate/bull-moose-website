@@ -260,6 +260,35 @@
       }
     }
   </style>
+  <style>
+    #bm-reviews:not([hidden]) {
+      display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;
+      gap:clamp(24px,5vw,80px);padding:32px max(5%, (100% - 1100px)/2);
+      background:white;color:#193444;border-bottom:1px solid #ddd;
+    }
+    #bm-reviews a { text-decoration:underline;text-underline-offset:3px }
+    .br-score {display:grid;gap:6px;font-size:15px}
+    .br-score span {white-space:nowrap;font:400 14px sans-serif;color:#444746}
+    .br-score strong {font-size:32px;line-height:1.3}
+    .br-slides {display:grid;overflow-wrap:anywhere}
+    .br-slides article {grid-area:1/1;min-width:0;transition:opacity .35s}
+    .br-slides article[inert] {visibility:hidden;opacity:0}
+    .br-slides blockquote {margin:10px 0;font:normal clamp(19px,2vw,25px)/1.4 Georgia,serif;white-space:pre-line;max-height:5.6em;overflow:auto}
+    .br-slides img {width:32px;height:32px;border-radius:50%;vertical-align:middle;margin-right:8px}
+    .br-slides b {color:#a96003;letter-spacing:2px}
+    .br-slides a,.br-controls {font-size:14px}
+    .br-controls {display:flex;align-items:center;gap:12px;margin:12px 0}
+    .br-controls button {font:inherit;background:white;color:inherit;border:1px solid #aebdc4;border-radius:24px;min-width:44px;height:44px;cursor:pointer;padding:0 12px}
+    .br-controls button:hover {background:#edf3f6}
+    .br-main small,.br-main details {display:block;font-size:13px;color:#53616a}
+    .br-main summary {cursor:pointer}
+    @media(max-width:680px){
+      #bm-reviews:not([hidden]) {grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 5%}
+      .br-score {grid-template-columns:auto 1fr;align-items:center;column-gap:16px;font-size:14px}
+      .br-score strong {font-size:22px}
+    }
+    @media(prefers-reduced-motion:reduce){.br-slides article {transition:none}}
+  </style>
 </head>
 
 <body>
@@ -306,6 +335,33 @@
     <button type="button" class="topic-button" aria-pressed="false" disabled>Efficiency Maine</button>
     <button type="button" class="topic-button" aria-pressed="false" disabled>Maintenance</button>
   </nav>
+
+  <section id="bm-reviews" hidden aria-label="Customer reviews">
+    <div class="br-score">
+      <span translate="no">Google Maps</span>
+      <strong></strong>
+      <a class="br-all">Read all reviews</a>
+      <a href="/review">Leave a Google review</a>
+    </div>
+    <div class="br-main">
+      <div class="br-slides" aria-live="off"></div>
+      <div class="br-controls">
+        <button type="button" aria-label="Previous review">←</button>
+        <span></span>
+        <button type="button" aria-label="Next review">→</button>
+        <button type="button">Pause</button>
+      </div>
+      <small>Up to three highest-rated comments from Google’s most relevant reviews. Ties follow Google’s order.</small>
+      <details><summary>Review terms and privacy</summary>
+        This section uses Google Maps Platform. By using it you agree to the
+        <a href="https://maps.google.com/help/terms_maps/">Google Maps terms</a>.
+        Our server requests public reviews from Google Places without forwarding your contact details.
+        Your browser loads reviewer photos from Google, which may receive your IP address and browser information.
+        Google’s <a href="https://policies.google.com/privacy">Privacy Policy</a> applies to these services.
+      </details>
+    </div>
+  </section>
+  <script defer src="/reviews.js"></script>
 
   <section class="home-services" id="home-services">
 

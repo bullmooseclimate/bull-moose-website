@@ -334,6 +334,10 @@ const footerLogoPath = "/assets/bmcs-8color-footer.webp";
           <a href="${portalUrl}">${portalLabel}</a>
         </div>
 
+        <a href="/review" style="display:inline-block;color:#fff;padding:10px 0;text-underline-offset:4px">
+          ${spanish ? "Deja una reseña en Google" : "Leave a Google review"}
+        </a>
+
         <div class="footer-contact-icons">
           <a href="tel:${phoneNumber}">
             ${icons.phone}
