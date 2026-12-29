@@ -537,7 +537,15 @@
       });
 
       if (!response.ok) {
-        throw new Error("Submission failed");
+        const detail = await response.json().catch(() => null);
+        const code = detail?.errors?.[0]?.code || detail?.code;
+        const reason = [detail?.error, detail?.errors?.[0]?.message, code].join(" ");
+        const problem = new Error("Submission failed");
+        problem.status = response.status;
+        problem.kind = /captcha|turnstile|challenge/i.test(reason) ? "CAPTCHA"
+          : /quota|limit/i.test(reason) ? "LIMIT"
+          : typeof code === "string" && /^[A-Z_]{3,40}$/.test(code) ? code : "";
+        throw problem;
       }
 
       estimateForm.reset();
@@ -552,11 +560,18 @@
     } catch (error) {
       formMessage.className = "form-note error";
 
-      if (error.name === "AbortError") {
-        formMessage.textContent = "We couldn't confirm your submission. Please contact us at 207-897-8780 to confirm your request.";
-      } else {
-        formMessage.textContent = "We couldn't confirm that your request was received. Your information has been preserved. Please try again or contact us at 207-897-8780.";
-      }
+      const ref = error.status ? [error.status, error.kind].filter(Boolean).join(" ")
+        : error.name === "AbortError" ? "TIMEOUT" : error.name === "TypeError" ? "NETWORK" : "FORM";
+      formMessage.textContent = error.kind === "CAPTCHA"
+        ? "Security verification failed. Please try the security check again. "
+        : "We couldn’t confirm delivery. Your details are still in the form. ";
+      const call = document.createElement("a");
+      call.href = "tel:+12078978780";
+      call.textContent = "Call 207-897-8780";
+      const mail = document.createElement("a");
+      mail.href = "mailto:bullmooseclimate@gmail.com";
+      mail.textContent = "email us";
+      formMessage.append(call, " or ", mail, " (" + ref + ").");
 
     } finally {
       clearTimeout(timeout);
