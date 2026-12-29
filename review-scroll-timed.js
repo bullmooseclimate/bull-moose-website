@@ -9,7 +9,7 @@ document.addEventListener("bm:content", ({detail}) => {
   if (!reviews.length) { slides.hidden = true; return; }
   let gesture = null, initial = true;
   const firstDelay = Number(section.dataset.firstDelay) || 2000;
-  const interval = Number(section.dataset.interval) || 4000;
+  const interval = Number(section.dataset.interval) || 5000;
   let index = 0, timer, expanded = false, visible = true;
   let pageLoadedAt = document.readyState === 'complete' ? (performance.getEntriesByType('navigation')[0]?.loadEventStart || performance.now()) : null;
   window.addEventListener('load', () => { pageLoadedAt = performance.now(); schedule(); }, {once:true});
