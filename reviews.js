@@ -1,47 +1,41 @@
-(async () => {
+document.addEventListener("bm:content", ({detail}) => {
   const section = document.querySelector("#bm-reviews");
-  const response = await fetch("/api/reviews", {cache:"no-store"});
-  if (response.status !== 200) return;
-  const data = await response.json();
-  if (!section || data.reviews?.length < 2) return;
+  if (!section) return;
   const find = selector => section.querySelector(selector);
-  const slides = find(".br-slides");
-  const link = (label, url) => {
-    const a = document.createElement("a");
-    a.textContent = label;
-    if (url?.startsWith("https://")) a.href = url;
-    return a;
-  };
-  find(".br-score strong").textContent = "★ " + data.rating.toFixed(1) + " / 5";
-  find(".br-all").textContent = "Read all " + data.userRatingCount + " reviews";
-  find(".br-all").href = data.googleMapsLinks?.reviewsUri ||
-    "https://www.google.com/maps/search/?api=1&query=Bull+Moose+Climate+Systems&query_place_id=ChIJWUeuI-SdAIIRppUqOOnvKvM";
-  for (const a of data.attributions || []) {
-    find(".br-score").append(link(a.provider, a.providerUri));
+  const {score,count,date} = detail.reviewSummary || {};
+  const total = Number(count), average = Number(score);
+  const checked = new Date(date + "T12:00:00Z");
+  if (average >= 1 && average <= 5 && Number.isInteger(total) && total > 0 && Number.isFinite(+checked)) {
+    const icons = document.createElement("i");
+    icons.setAttribute("aria-hidden","true");
+    icons.textContent = average === 5 ? "★★★★★" : "★";
+    find(".br-score strong").append(icons,average.toFixed(1) + " / 5 on Google");
+    find(".br-score small").textContent = total + (total === 1 ? " review" : " reviews") +
+      " as of " + checked.toLocaleDateString("en-US",{dateStyle:"medium",timeZone:"UTC"});
+    find(".br-score div").hidden = false;
   }
-  for (const r of data.reviews) {
+  const slides = find(".br-slides");
+  for (const r of detail.testimonials || []) {
+    if (r?.visible !== true || !r.quote?.trim()) continue;
     const card = document.createElement("article");
-    const stars = document.createElement("b");
-    stars.textContent = "★".repeat(r.rating) + "☆".repeat(5-r.rating);
-    stars.setAttribute("aria-label", r.rating + " out of 5 stars");
+    if (/^[1-5]$/.test(r.rating)) {
+      const stars = document.createElement("b");
+      stars.textContent = "★".repeat(r.rating) + "☆".repeat(5-r.rating);
+      stars.setAttribute("role","img");
+      stars.setAttribute("aria-label", r.rating + " out of 5 stars");
+      card.append(stars);
+    }
     const quote = document.createElement("blockquote");
-    quote.textContent = r.originalText.text;
-    quote.lang = r.originalText.languageCode || "en";
+    quote.textContent = r.quote.trim();
     quote.dir = "auto";
     quote.tabIndex = 0;
-    const author = r.authorAttribution;
-    const profile = link(author.displayName, author.uri);
-    if (author.photoUri?.startsWith("https://")) {
-      const img = new Image(32,32);
-      img.alt = "";
-      img.referrerPolicy = "no-referrer";
-      img.src = author.photoUri;
-      img.onerror = () => img.remove();
-      profile.prepend(img);
-    }
-    card.append(stars, quote, profile, " · ", link(r.relativePublishTimeDescription || "View review", r.googleMapsUri));
+    card.append(quote, r.name?.trim() || "");
     slides.append(card);
   }
+  if (!slides.children.length) return;
+  find(".br-main").hidden = false;
+  find(".br-controls").hidden = slides.children.length < 2;
+  if (slides.children.length < 2) return;
   const [previous,next,toggle] = section.querySelectorAll("button");
   let index = 0;
   let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -68,5 +62,4 @@
   slides.onmouseleave = schedule;
   document.addEventListener("visibilitychange",schedule);
   show(0);
-  section.hidden = false;
-})().catch(() => { /* Keep the page usable when reviews are unavailable. */ });
+}, {once:true});

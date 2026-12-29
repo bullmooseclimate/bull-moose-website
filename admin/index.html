@@ -131,8 +131,15 @@
     </button>
   </section>
 
-  <section hidden>
+  <section>
     <h2>Customer testimonials</h2>
+    <p>Update these figures from Google when new reviews arrive. Clear the date to show only the links.</p>
+    <div class="fields">
+      <label>Google rating out of 5<input id="reviewScore" type="number" step="0.1" min="1" max="5"></label>
+      <label>Total Google reviews<input id="reviewCount" type="number" min="1"></label>
+      <label>Date checked<input id="reviewDate" type="date"></label>
+    </div>
+    <p>Only enter comments and names approved for publication. All saved text is public in the site data, even when hidden. Check “Visible on website” to feature a quote. Two or more will rotate.</p>
     <div id="testimonials"></div>
     <button id="addTestimonial" type="button">
       ＋ Add testimonial
@@ -171,7 +178,7 @@
 
 </main>
 
-<script src="/admin/admin.js"></script>
+<script src="/admin/admin.js?v=20261229t"></script>
 
 </body>
 </html>

@@ -306,6 +306,9 @@ function editor(list, id, fields) {
 }
 
 function loadSettings() {
+  $('reviewScore').value = data.reviewSummary?.score || '';
+  $('reviewCount').value = data.reviewSummary?.count || '';
+  $('reviewDate').value = data.reviewSummary?.date || '';
 
   $('interval').value =
     (data.settings.slideInterval || 5000) / 1000;
@@ -354,7 +357,8 @@ function render() {
 
   editor('testimonials', 'testimonials', [
     ['name', 'Customer name or initials'],
-    ['quote', 'Customer feedback', true]
+    ['quote', 'Approved comment', true],
+    ['rating', 'Customer’s star rating (optional, 1 to 5)']
   ]);
 }
 
@@ -505,6 +509,17 @@ $('save').onclick = async () => {
     return;
   }
 
+  if (data.testimonials.some(t => (t.visible === true && !t.quote?.trim()) ||
+      (t.rating && !/^[1-5]$/.test(t.rating)))) {
+    $('status').textContent = 'Add a comment for each visible testimonial and use whole stars from 1 to 5 or leave stars blank.';
+    return;
+  }
+  const score = $('reviewScore'), count = $('reviewCount'), date = $('reviewDate');
+  if (date.value && (!score.value || !count.value || !score.checkValidity() || !count.checkValidity())) {
+    $('status').textContent = 'Check the Google rating and total review count.';
+    return;
+  }
+  data.reviewSummary = {score:score.value, count:count.value, date:date.value};
   data.settings.slideInterval = interval * 1000;
   data.settings.autoRotate = $('autoRotate').checked;
 

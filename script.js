@@ -343,6 +343,7 @@ async function init() {
     };
   }
 
+  document.dispatchEvent(new CustomEvent("bm:content", {detail:data}));
   if (!getSlides().length) return;
 
   createTopicButtons();
