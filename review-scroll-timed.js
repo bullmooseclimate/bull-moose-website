@@ -10,11 +10,13 @@ document.addEventListener("bm:content", ({detail}) => {
   let gesture = null, initial = true;
   const firstDelay = Number(section.dataset.firstDelay) || 2000;
   const interval = Number(section.dataset.interval) || 4000;
-  let index = 0, timer, expanded = false, visible = false;
+  let index = 0, timer, expanded = false, visible = true;
+  let pageLoadedAt = document.readyState === 'complete' ? (performance.getEntriesByType('navigation')[0]?.loadEventStart || performance.now()) : null;
+  window.addEventListener('load', () => { pageLoadedAt = performance.now(); schedule(); }, {once:true});
   function schedule() {
     clearTimeout(timer);
-    if (reviews.length > 1 && visible && !expanded && !document.hidden && !gesture && !card.querySelector(":focus-visible")) {
-      timer = setTimeout(() => move(1), initial ? firstDelay : interval);
+    if (pageLoadedAt !== null && reviews.length > 1 && !expanded && !document.hidden && !gesture && !card.querySelector(":focus-visible")) {
+      timer = setTimeout(() => move(1), initial ? Math.max(0, firstDelay - (performance.now() - pageLoadedAt)) : interval);
     }
   }
   // All previews share one grid cell so the list keeps a stable height.
@@ -154,13 +156,4 @@ document.addEventListener("bm:content", ({detail}) => {
   }
   document.addEventListener("visibilitychange",schedule);
   show(0);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      schedule();
-    }).observe(slides);
-  } else {
-    visible = true;
-    schedule();
-  }
 }, {once:true});
