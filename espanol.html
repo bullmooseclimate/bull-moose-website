@@ -381,6 +381,7 @@ Ambas imágenes bajo la licencia
 <label for="mensaje">Cuéntenos más sobre su hogar o proyecto</label>
 <textarea id="mensaje" name="Detalles del proyecto" rows="5" placeholder="Por ejemplo: qué habitaciones desea climatizar, qué problemas tiene o qué preguntas tiene."></textarea>
 
+<div id="estimateSecurity" style="max-width:400px;margin:1rem auto;min-height:65px"></div>
 <button class="bm-action" type="submit" id="enviarPresupuesto">Enviar solicitud</button>
 
 <p class="form-note" id="mensajeFormulario" role="status" aria-live="polite" aria-atomic="true">
@@ -406,6 +407,24 @@ Su solicitud se enviará directamente a Bull Moose Climate Systems. Nos comunica
 
   if (!spanishForm || !submitButton || !formMessage) return;
 
+  const security = document.getElementById("estimateSecurity");
+  let widgetId;
+  window.renderEstimateSecurity = function () {
+    widgetId = window.turnstile.render(security, {
+      sitekey: "0x4AAAAAAHGx1Siw_m6xK5df",
+      language: "es",
+      size: security.clientWidth < 300 ? "compact" : "flexible",
+      "refresh-expired": "auto",
+      "refresh-timeout": "auto",
+      callback: function () {
+        if (formMessage.textContent === securityMessage) {
+          formMessage.textContent = "";
+          formMessage.className = "form-note";
+        }
+      }
+    });
+  };
+  const securityMessage = "Complete la verificación de seguridad. Si no aparece, llámenos al 207-897-8780.";
   let submitting = false;
 
   spanishForm.addEventListener("submit", async function(event){
@@ -413,6 +432,12 @@ Su solicitud se enviará directamente a Bull Moose Climate Systems. Nos comunica
 
     if (submitting) return;
 
+    if (!security.querySelector('[name="cf-turnstile-response"]')?.value) {
+      formMessage.className = "form-note error";
+      formMessage.textContent = securityMessage;
+      security.scrollIntoView({ block: "center" });
+      return;
+    }
     submitting = true;
     submitButton.disabled = true;
     submitButton.textContent = "Enviando solicitud...";
@@ -459,10 +484,12 @@ Su solicitud se enviará directamente a Bull Moose Climate Systems. Nos comunica
       submitting = false;
       submitButton.disabled = false;
       submitButton.textContent = "Enviar solicitud";
+      if (widgetId !== undefined && window.turnstile) window.turnstile.reset(widgetId);
     }
   });
 })();
 </script>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=renderEstimateSecurity&amp;render=explicit" defer></script>
 </body>
 </html>
