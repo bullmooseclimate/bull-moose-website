@@ -23,8 +23,8 @@ document.addEventListener("bm:content", ({detail}) => {
   }
   function renderText() {
     const text = reviews[index].quote.trim().replace(/^“([\s\S]*)”$/, "$1");
-    const preview = text.match(/^.{35,145}?[.!?](?=\s)/u)?.[0] || text.slice(0,106).replace(/\s+\S*$/, "").trimEnd();
-    more.hidden = text.length <= 115;
+    const preview = text.match(/^.{35,165}?[.!?](?=\s)/u)?.[0] || text.slice(0,106).replace(/\s+\S*$/, "").trimEnd();
+    more.hidden = text.length <= 115 || preview === text;
     find("#br-comment").textContent = expanded || more.hidden ? text : preview + (/[.!?]$/.test(preview) ? "" : "…");
     more.textContent = expanded ? "Show less" : "Read more";
     more.setAttribute("aria-expanded",String(expanded));
