@@ -261,38 +261,37 @@
     }
   </style>
   <style>
-    #bm-reviews {background:#eaf1f4;color:#193b50;padding:clamp(22px,3vw,40px) 5%}
+    #bm-reviews {padding:clamp(18px,3vw,36px) 4% 0;color:#202124;font:15px/1.48 Roboto,Arial,sans-serif;scroll-margin-top:110px}
     #bm-reviews [hidden] {display:none}
-    .br-wrap {max-width:860px;margin:auto}
-    .br-head,.br-controls,.br-links,.br-score {display:flex;align-items:center}
-    .br-head {justify-content:space-between;flex-wrap:wrap;gap:0 8px}
-    .br-score {gap:10px;font-size:14px;font-weight:700}
-    .br-score i {font-size:18px;font-style:normal;color:#ac6408;letter-spacing:1px}
-    .br-slides {display:grid;overflow-wrap:anywhere}
-    .br-slides article {grid-area:1/1;min-width:0;transition:opacity .4s}
-    .br-slides article[inert] {visibility:hidden;opacity:0}
-    .br-slides blockquote {margin:12px 0 15px;color:#1a3443;font:400 clamp(18px,1.85vw,24px)/1.48 Georgia,serif;white-space:pre-line}
-    .br-slides cite {display:flex;gap:10px;align-items:center;font-style:normal;font-size:15px;font-weight:700}
-    .br-slides cite:before {content:"";width:25px;height:2px;background:#b76537}
-    .br-controls button {display:grid;place-items:center;border:0;background:transparent;color:inherit;width:44px;height:44px;border-radius:50%;cursor:pointer;padding:0}
-    .br-controls button:hover {background:#d7e6ec}
-    .br-controls svg {width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
-    .br-links {margin-top:16px;border-top:1px solid #c7d8df;gap:0 24px;flex-wrap:wrap;padding-top:5px}
-    .br-links a {display:flex;align-items:center;min-height:40px;font-size:14px;color:#175375;font-weight:600;text-decoration:none}
-    .br-links a:hover {text-decoration:underline}
-    .br-links a:first-child:after {content:"↗";margin-left:6px}
-    .br-links small {margin-left:auto;font-size:12px;color:#526771}
-    @media(max-width:600px){
-      #bm-reviews {padding:14px 5% 18px}
-      .br-score {gap:6px;font-size:13px}
-      .br-score i {font-size:16px;letter-spacing:0}
-      .br-controls {margin-right:-10px}
-      .br-controls button {width:38px}
-      .br-links {justify-content:space-between;gap:0 8px}
-      .br-links small {width:100%}
-      .br-slides blockquote {margin-top:6px}
+    .br-wrap {max-width:690px;margin:auto;background:white;border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 2px 5px #20212412,0 6px 22px #2021240c}
+    .br-head,.br-brand,.br-links,.br-controls,.br-summary {display:flex;align-items:center}
+    .br-head {gap:10px;flex-wrap:wrap}
+    .br-avatar {display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#00796b;color:white;font-size:21px}
+    .br-name {font-weight:600;font-size:16px;overflow-wrap:anywhere}
+    .br-stars {display:flex;color:#fbbc04;margin-left:-2px}
+    .br-stars svg {width:18px;height:18px;fill:currentColor}
+    .br-brand {margin-left:auto;gap:6px;color:#5f6368;font-size:14px;text-decoration:none}
+    .br-brand svg {width:22px;height:22px}
+    .br-slides blockquote {margin:14px 0 0;font:inherit;white-space:pre-line;overflow-wrap:anywhere}
+    #bm-reviews button {background:none;border:none;cursor:pointer;padding:0;font:inherit}
+    #bm-reviews .br-more,.br-links a {color:#1967d2;text-decoration:none;font-weight:500}
+    #bm-reviews .br-more {min-height:36px;padding-right:10px}
+    #bm-reviews .br-more:hover,.br-wrap a:hover {text-decoration:underline}
+    .br-links {margin-top:10px;padding-top:14px;border-top:1px solid #eceff1;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px}
+    .br-summary {gap:5px}
+    .br-summary b {color:#202124}
+    .br-summary svg {width:16px;height:16px;fill:#fbbc04}
+    .br-links small {display:block;color:#666b72;font-size:12px}
+    .br-links a:last-child {padding:9px 0}
+    .br-controls {justify-content:center}
+    .br-controls button {display:grid;place-items:center;width:32px;height:44px}
+    .br-controls button:before {content:"";width:8px;height:8px;border-radius:8px;background:#b4b9bf}
+    .br-controls button[aria-current=true]:before {background:#1a73e8}
+    @media(max-width:365px){.br-brand span {display:none}}
+    @media(prefers-reduced-motion:no-preference){
+      .br-slides.br-in {animation:br-fade .35s ease-out}
+      @keyframes br-fade {from {opacity:0} to {opacity:1}}
     }
-    @media(prefers-reduced-motion:reduce){.br-slides article {transition:none}}
   </style>
 </head>
 
@@ -343,23 +342,30 @@
 
   <section id="bm-reviews" aria-label="Customer reviews">
     <div class="br-wrap">
-      <div class="br-head">
-        <div class="br-score" hidden><i aria-hidden="true"></i><span></span></div>
-        <div class="br-controls" hidden>
-          <button type="button" aria-label="Previous review"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" aria-label="Pause reviews"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
-          <button type="button" aria-label="Next review"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="br-slides" aria-live="off">
+        <div class="br-head">
+          <span class="br-avatar" aria-hidden="true"></span>
+          <div><div class="br-name"></div><div class="br-stars" role="img"></div></div>
+          <a class="br-brand" aria-label="Google Reviews" href="https://www.google.com/maps/search/?api=1&amp;query=Bull+Moose+Climate+Systems&amp;query_place_id=ChIJWUeuI-SdAIIRppUqOOnvKvM">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.52 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.57-5.17 3.57-8.87Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.86l-3.88-3a7.3 7.3 0 0 1-10.9-3.85H1.16v3.1A12 12 0 0 0 12 24Z"/>
+              <path fill="#FBBC05" d="M5.17 14.29a7.4 7.4 0 0 1 0-4.58V6.6H1.16a12 12 0 0 0 0 10.8Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.78 0 3.37.61 4.63 1.81l3.44-3.44A11.58 11.58 0 0 0 12 0 12 12 0 0 0 1.16 6.6l4.01 3.11A7.2 7.2 0 0 1 12 4.75Z"/>
+            </svg><span>Google Reviews</span>
+          </a>
         </div>
+        <blockquote id="br-comment" dir="auto"></blockquote>
+        <button type="button" class="br-more" aria-expanded="false" aria-controls="br-comment">Read more</button>
       </div>
-      <div class="br-slides" aria-live="off"></div>
       <div class="br-links">
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Bull+Moose+Climate+Systems&amp;query_place_id=ChIJWUeuI-SdAIIRppUqOOnvKvM">Read reviews on Google</a>
-        <a href="/review">Leave a review</a>
-        <small></small>
+        <div><a class="br-summary" href="https://www.google.com/maps/search/?api=1&amp;query=Bull+Moose+Climate+Systems&amp;query_place_id=ChIJWUeuI-SdAIIRppUqOOnvKvM">Read reviews on Google</a><small></small></div>
+        <a href="/review">Write a review</a>
       </div>
     </div>
+    <div class="br-controls" hidden></div>
   </section>
-  <script src="/reviews.js?v=20261229full"></script>
+  <script src="/reviews.js?v=20261229card"></script>
 
   <section class="home-services" id="home-services">
 
