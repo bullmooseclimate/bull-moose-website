@@ -104,6 +104,7 @@ export async function onRequest({request,env={}}) {
   const {url,method} = request;
   if (method==="HEAD") return new Response(null,{headers});
   // Keep the existing flow until the production binding is provisioned.
+  // Cloudflare Pages reads this encrypted binding from the deployed environment.
   const secret = env.REVIEW_TURNSTILE_SECRET;
   if (method==="GET") return secret ? turnstilePage() : legacyCheck(url);
   if (method!=="POST") return new Response(null,{status:405,headers});
