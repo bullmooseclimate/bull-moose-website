@@ -232,7 +232,20 @@
   ],
   "products": [],
   "projects": [],
-  "testimonials": [],
+  "testimonials": [
+    {
+      "name": "Carlos G.",
+      "quote": "“Justin set us up well and helped me understand the device after the install.”",
+      "rating": "5",
+      "visible": true
+    },
+    {
+      "name": "Daniel D.",
+      "quote": "“Justin is very personable and he explains everything in detail…”",
+      "rating": "5",
+      "visible": true
+    }
+  ],
   "maintenance": {
     "title": "A little care goes a long way",
     "description": "Keep filters clean, keep outdoor equipment clear, and follow the manufacturer's maintenance guidance. Ask us about maintenance and cleaning options."
