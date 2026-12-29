@@ -383,6 +383,7 @@
 
     </fieldset>
 
+    <div id="estimateSecurity" style="max-width:400px;margin:1rem auto;min-height:65px"></div>
     <button type="submit" class="cta" id="submitEstimate">
       Submit Estimate Request
     </button>
@@ -443,6 +444,24 @@
     !propertyLocation
   ) return;
 
+  const security = document.getElementById("estimateSecurity");
+  let widgetId;
+  window.renderEstimateSecurity = function () {
+    widgetId = window.turnstile.render(security, {
+      sitekey: "0x4AAAAAAHGx1Siw_m6xK5df",
+      language: "en",
+      size: security.clientWidth < 300 ? "compact" : "flexible",
+      "refresh-expired": "auto",
+      "refresh-timeout": "auto",
+      callback: function () {
+        if (formMessage.textContent === securityMessage) {
+          formMessage.textContent = "";
+          formMessage.className = "form-note";
+        }
+      }
+    });
+  };
+  const securityMessage = "Please complete the security check. If it doesn’t load, call 207-897-8780.";
   let submitting = false;
 
   function validateContact() {
@@ -485,6 +504,12 @@
 
     if (!estimateForm.reportValidity()) return;
 
+    if (!security.querySelector('[name="cf-turnstile-response"]')?.value) {
+      formMessage.className = "form-note error";
+      formMessage.textContent = securityMessage;
+      security.scrollIntoView({ block: "center" });
+      return;
+    }
     submitting = true;
     submitButton.disabled = true;
     submitButton.textContent = "Sending Request...";
@@ -538,10 +563,12 @@
       submitting = false;
       submitButton.disabled = false;
       submitButton.textContent = "Submit Estimate Request";
+      if (widgetId !== undefined && window.turnstile) window.turnstile.reset(widgetId);
     }
   });
 })();
 </script>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=renderEstimateSecurity&amp;render=explicit" defer></script>
 </body>
 </html>
