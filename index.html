@@ -286,9 +286,12 @@
     .br-controls button:before {content:"";width:8px;height:8px;border-radius:8px;background:#b4b9bf}
     .br-controls button[aria-current=true]:before {background:#1a73e8}
     @media(max-width:410px){.br-brand span {display:none}}
+    .br-slides {display:grid}
+    .br-slide {grid-area:1/1;min-width:0}
+    .br-slide[inert] {opacity:0;pointer-events:none}
     @media(prefers-reduced-motion:no-preference){
-      .br-slides.br-in {animation:br-fade .35s ease-out}
-      @keyframes br-fade {from {opacity:0} to {opacity:1}}
+      .br-slide {transition:opacity 1s ease-in-out .4s}
+      .br-slide[inert] {transition:opacity 1s ease-in-out}
     }
   </style>
 </head>
@@ -362,7 +365,7 @@
       </div>
     </div>
   </section>
-  <script src="/review-carousel.js"></script>
+  <script src="/review-dissolve.js"></script>
 
   <section class="home-services" id="home-services">
 
