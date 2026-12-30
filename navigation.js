@@ -387,6 +387,19 @@ const footerLogoPath = "/assets/bmcs-8color-footer.webp";
     if (!header || !nav) return;
     if (nav.dataset.navigationReady) return;
 
+    if (!spanish) {
+      const languageLink = document.createElement("a");
+      languageLink.href = "/espanol";
+      languageLink.lang = languageLink.hreflang = "es";
+      languageLink.textContent = "¿Hablas español?";
+      languageLink.style.cssText = `
+        position:absolute;right:clamp(12px,3vw,48px);top:clamp(0px,calc(3vw - 10px),4px);
+        z-index:2;color:#1b6088;font:600 clamp(12px,3.1vw,14px)/24px "DM Sans",sans-serif;
+        text-decoration:underline;text-underline-offset:3px;white-space:nowrap;
+      `;
+      header.insertBefore(languageLink, menuButton || nav);
+    }
+
     nav.innerHTML = menu;
     nav.classList.add("bm-main-nav");
     nav.dataset.navigationReady = "true";
