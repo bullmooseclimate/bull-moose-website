@@ -141,6 +141,52 @@
     width:100%
   }
 }
+
+#opiniones {
+  --gap:clamp(8px,1.5vw,16px);
+  margin:0 auto;max-width:1100px;padding:0;
+  font:15px/1.4 Roboto,Arial,sans-serif;color:#202124;text-align:left;
+}
+#opiniones .res-window {
+  display:grid;column-gap:var(--gap);grid-template-columns:minmax(0,1fr);
+  padding:14px max(10%,calc(50% - 320px));overflow:hidden;
+  touch-action:pan-y pinch-zoom;cursor:pointer;
+  mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
+}
+#opiniones article {
+  grid-area:1/1;min-width:0;display:flex;flex-direction:column;
+  background:white;padding:12px 16px 4px;border-radius:15px;
+  box-shadow:0 3px 14px #172f4317,0 0 0 1px #172f4308;
+}
+#opiniones article[inert] {visibility:hidden}
+#opiniones article.side {
+  visibility:visible;filter:blur(1.6px);opacity:.55;
+  transform:translateX(calc(100% + var(--gap)));
+}
+#opiniones article.left {transform:translateX(calc(-100% - var(--gap)))}
+#opiniones .res-head,#opiniones .res-google,#opiniones .res-actions {display:flex;align-items:center;gap:9px}
+#opiniones .res-avatar {width:34px;line-height:34px;border-radius:50%;color:white;font-size:18px;text-align:center}
+#opiniones .res-stars {display:block;color:#fbbc04;font-size:17px;line-height:18px;letter-spacing:1px}
+#opiniones .res-google {margin-left:auto;flex-direction:row-reverse;color:#5f6368;font-size:12px;gap:6px;text-decoration:none}
+#opiniones .res-google svg {width:21px;height:21px}
+#opiniones blockquote {margin:8px 0 0;padding:0;border:0;font:inherit;color:inherit;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#opiniones .open blockquote {display:block;overflow:visible}
+#opiniones .res-actions {margin-top:auto;justify-content:space-between}
+#opiniones .res-actions :is(button,a) {background:none;padding:0;border:0;cursor:pointer;font:600 14px/40px Roboto,Arial,sans-serif;color:#1967c9;text-decoration:none}
+#opiniones .res-actions :is(button,a):hover {text-decoration:underline}
+@media(max-width:520px){
+  #opiniones article {padding:10px 12px 2px}
+  #opiniones .res-google span {width:60px;text-align:right;line-height:1.2}
+}
+@media(max-width:360px){
+  #opiniones .res-head {gap:5px}
+  #opiniones .res-google {font-size:11px;gap:3px}
+  #opiniones .res-stars {letter-spacing:0}
+  #opiniones .res-actions :is(button,a) {font-size:13px}
+}
+@media(min-width:700px){
+  #opiniones blockquote {-webkit-line-clamp:2}
+}
 </style>
 </head>
 
@@ -166,6 +212,139 @@
 <a class="cta" href="#cotizacion">Solicitar un presupuesto</a>
 </div>
 </section>
+
+<section id="opiniones" aria-label="Reseñas de Google traducidas del inglés" aria-roledescription="carrusel">
+  <div class="res-window" tabindex="0" aria-label="Use las flechas izquierda y derecha para cambiar de reseña" role="group">
+    <article>
+      <div class="res-head">
+        <span class="res-avatar" aria-hidden="true" style="background:#00796b">C</span>
+        <div><strong>Carlos G.</strong><span class="res-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span></div>
+        <a class="res-google" aria-label="Reseñas de Google" href="https://www.google.com/maps/search/?api=1&amp;query=Bull+Moose+Climate+Systems&amp;query_place_id=ChIJWUeuI-SdAIIRppUqOOnvKvM">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.52 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.57-5.17 3.57-8.87Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.86l-3.88-3a7.3 7.3 0 0 1-10.9-3.85H1.16v3.1A12 12 0 0 0 12 24Z"/>
+              <path fill="#FBBC05" d="M5.17 14.29a7.4 7.4 0 0 1 0-4.58V6.6H1.16a12 12 0 0 0 0 10.8Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.78 0 3.37.61 4.63 1.81l3.44-3.44A11.58 11.58 0 0 0 12 0 12 12 0 0 0 1.16 6.6l4.01 3.11A7.2 7.2 0 0 1 12 4.75Z"/>
+            </svg><span>Traducida del inglés</span>
+          </a>
+      </div>
+      <blockquote id="opinion-0">Es la primera bomba de calor que tenemos en casa. Justin nos dejó todo listo y, después de instalarla, me explicó cómo funciona. También se adaptó a mi horario. A los pocos días de aceptar el presupuesto, ya había dejado todo conectado y funcionando, y el área de trabajo limpia.</blockquote>
+      <div class="res-actions">
+        <button type="button" aria-expanded="false" aria-controls="opinion-0">Leer más</button>
+        <a href="/review">Escribir una reseña</a>
+      </div>
+    </article>
+    <article inert>
+      <div class="res-head">
+        <span class="res-avatar" aria-hidden="true" style="background:#7353aa">D</span>
+        <div><strong>Daniel D.</strong><span class="res-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span></div>
+        <a class="res-google" aria-label="Reseñas de Google" href="https://www.google.com/maps/search/?api=1&amp;query=Bull+Moose+Climate+Systems&amp;query_place_id=ChIJWUeuI-SdAIIRppUqOOnvKvM">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.52 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.57-5.17 3.57-8.87Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.86l-3.88-3a7.3 7.3 0 0 1-10.9-3.85H1.16v3.1A12 12 0 0 0 12 24Z"/>
+              <path fill="#FBBC05" d="M5.17 14.29a7.4 7.4 0 0 1 0-4.58V6.6H1.16a12 12 0 0 0 0 10.8Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.78 0 3.37.61 4.63 1.81l3.44-3.44A11.58 11.58 0 0 0 12 0 12 12 0 0 0 1.16 6.6l4.01 3.11A7.2 7.2 0 0 1 12 4.75Z"/>
+            </svg><span>Traducida del inglés</span>
+          </a>
+      </div>
+      <blockquote id="opinion-1">Justin es muy amable y explica todo en detalle. Eso nos vino muy bien porque era la primera vez que le hacíamos mantenimiento a nuestra bomba de calor. Lo recomendaría sin dudarlo para cualquier cosa que necesiten con su bomba de calor.</blockquote>
+      <div class="res-actions">
+        <button type="button" aria-expanded="false" aria-controls="opinion-1">Leer más</button>
+        <a href="/review">Escribir una reseña</a>
+      </div>
+    </article>
+  </div>
+</section>
+<script>
+(() => {
+  const rail = document.querySelector("#opiniones .res-window");
+  const cards = [...rail.querySelectorAll("article")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0, timer, gesture, loaded = false, first = true;
+  const at = i => cards[(i + cards.length) % cards.length];
+  function schedule() {
+    clearTimeout(timer);
+    if (!loaded || document.hidden || gesture || reduced.matches ||
+        rail.querySelector(".open, :focus-visible") || rail.matches(":focus-visible")) return;
+    timer = setTimeout(() => move(1), first ? 2000 : 6000);
+  }
+  function preview(step) {
+    const copy = at(current + step).cloneNode(true);
+    copy.className = step < 0 ? "side left" : "side";
+    copy.inert = true;
+    copy.setAttribute("aria-hidden","true");
+    copy.querySelector("blockquote").removeAttribute("id");
+    copy.querySelector("button").removeAttribute("aria-controls");
+    rail.append(copy);
+    return copy;
+  }
+  function expand(card, open) {
+    card.classList.toggle("open", open);
+    const button = card.querySelector("button");
+    button.textContent = open ? "Leer menos" : "Leer más";
+    button.setAttribute("aria-expanded", String(open));
+  }
+  function move(step) {
+    const old = cards[current];
+    const animate = step && !old.classList.contains("open") && !reduced.matches && rail.animate;
+    if (step) first = false;
+    rail.getAnimations({subtree:true}).forEach(a => a.cancel());
+    rail.querySelectorAll(".side").forEach(el => el.remove());
+    expand(old, false);
+    old.inert = true;
+    current = (current + step + cards.length) % cards.length;
+    const active = cards[current];
+    active.inert = false;
+    const left = preview(-1), right = preview(1);
+    if (animate) {
+      const center = {transform:"translateX(0)",opacity:1,filter:"blur(0px)"};
+      const side = n => ({transform:"translateX(" + n * (active.offsetWidth + parseFloat(getComputedStyle(rail).columnGap)) + "px)",opacity:.55,filter:"blur(1.6px)"});
+      const options = {duration:850,easing:"cubic-bezier(.4,0,.2,1)"};
+      active.animate([side(step),center],options);
+      (step > 0 ? left : right).animate([center,side(-step)],options);
+      (step > 0 ? right : left).animate([side(2*step),side(step)],options);
+    }
+    schedule();
+  }
+  cards.forEach(card => card.querySelector("button").onclick = () => {
+    first = false;
+    expand(card, !card.classList.contains("open"));
+    schedule();
+  });
+  rail.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button || e.target.closest("button,a")) return;
+    gesture = e;
+    rail.setPointerCapture(e.pointerId);
+    clearTimeout(timer);
+  });
+  rail.addEventListener("pointerup", e => {
+    if (gesture?.pointerId !== e.pointerId) return;
+    const start = gesture;
+    gesture = null;
+    const dx = e.clientX - start.clientX, dy = e.clientY - start.clientY;
+    const box = rail.getBoundingClientRect();
+    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)*1.3) move(dx < 0 ? 1 : -1);
+    else if (Math.hypot(dx,dy) < 10 && e.timeStamp-start.timeStamp < 500 && !getSelection().toString())
+      move(start.clientX < box.left + box.width/2 ? -1 : 1);
+    else schedule();
+  });
+  rail.addEventListener("lostpointercapture", e => {
+    if (gesture?.pointerId === e.pointerId) { gesture = null; schedule(); }
+  });
+  rail.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    rail.focus({preventScroll:true});
+    move(e.key === "ArrowLeft" ? -1 : 1);
+  });
+  rail.addEventListener("focusin",schedule);
+  rail.addEventListener("focusout",() => queueMicrotask(schedule));
+  document.addEventListener("visibilitychange",schedule);
+  reduced.addEventListener("change",schedule);
+  window.addEventListener("load",() => { loaded = true; schedule(); },{once:true});
+  move(0);
+})();
+</script>
 
 <section class="bm-page-content">
 <div class="bm-page-intro">
