@@ -394,8 +394,8 @@ const footerLogoPath = "/assets/bmcs-8color-footer.webp";
       languageLink.textContent = "¿Hablas español?";
       languageLink.style.cssText = `
         position:absolute;right:clamp(12px,3vw,48px);top:clamp(0px,calc(3vw - 10px),4px);
-        z-index:2;color:#1b6088;font:600 clamp(12px,3.1vw,14px)/24px "DM Sans",sans-serif;
-        text-decoration:underline;text-underline-offset:3px;white-space:nowrap;
+        z-index:2;color:#545652;font:500 clamp(12px,2.8vw,13px)/24px "DM Sans",sans-serif;
+        text-decoration:none;white-space:nowrap;
       `;
       header.insertBefore(languageLink, menuButton || nav);
     }
